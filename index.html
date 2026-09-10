@@ -257,7 +257,7 @@ body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:rgba(0,2
 
 /* ── HERO ───────────────────────────────────────────────────── */
 #hero{
-  position:relative;width:100%;height:100vh;
+  position:relative;width:100%;min-height:100vh;box-sizing:border-box;
   display:flex;align-items:center;
   overflow:hidden;
 }
@@ -269,6 +269,10 @@ body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:rgba(0,2
   background:linear-gradient(to bottom,transparent 0%,rgba(5,8,15,.55) 100%);
   pointer-events:none;
   z-index:3;
+}
+/* Desktop/tablet: reserve space so the hero eyebrow clears the fixed navbar */
+@media(min-width:768px){
+  #hero{padding-top:7rem;}
 }
 /* ── FULL-PAGE VIDEO BACKGROUND (fixed, behind all sections) ─── */
 #video-bg{
@@ -311,7 +315,7 @@ body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:rgba(0,2
 .hero-content{
   position:relative;z-index:10;
   max-width:1280px;margin:0 auto;
-  padding:0 2rem;padding-top:5rem;
+  padding:0 2rem;padding-top:2rem;
 }
 .hero-eyebrow{
   font-family:var(--font-mono);
@@ -1100,7 +1104,7 @@ footer{
   }
 
   /* Hero */
-  .hero-content{padding:0 1.25rem;padding-top:4.5rem;}
+  .hero-content{padding:0 1.25rem;padding-top:6.5rem;}
   .hero-title{font-size:clamp(2rem,6vw,3.5rem);line-height:1;}
   .hero-eyebrow{font-size:.6rem;margin-bottom:1rem;}
   .hero-eyebrow::before{flex:0 0 20px;}
@@ -1228,7 +1232,7 @@ footer{
   html{font-size:14px;}
   
   .hero-title{font-size:clamp(1.8rem,6vw,3.5rem);}
-  .hero-content{padding:0 1rem;padding-top:4rem;}
+  .hero-content{padding:0 1rem;padding-top:6rem;}
   
   .btn-primary-glow,.btn-ghost{
     padding:.8rem 1.2rem;
@@ -1380,6 +1384,149 @@ body::after{
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   background-repeat:repeat;background-size:150px 150px;
 }
+
+/* ── CHAT WIDGET ────────────────────────────────────────────── */
+#gy-chat{position:fixed;bottom:1.5rem;right:1.5rem;z-index:500;font-family:var(--font-body);}
+#gy-chat-launcher{
+  position:relative;
+  width:60px;height:60px;border-radius:50%;
+  border:1px solid var(--glass-border);
+  background:linear-gradient(140deg,rgba(0,230,200,.9),rgba(0,188,212,.9));
+  color:var(--obsidian);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 40px rgba(0,230,200,.35),0 4px 12px rgba(0,0,0,.4);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+#gy-chat-launcher:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 14px 48px rgba(0,230,200,.5),0 4px 12px rgba(0,0,0,.4);}
+#gy-chat-launcher svg{width:26px;height:26px;transition:opacity .2s ease,transform .2s ease;}
+#gy-chat-launcher .gy-ic-close{position:absolute;opacity:0;transform:rotate(-45deg);}
+#gy-chat[data-open="true"] #gy-chat-launcher .gy-ic-open{opacity:0;transform:rotate(45deg);}
+#gy-chat[data-open="true"] #gy-chat-launcher .gy-ic-close{opacity:1;transform:rotate(0);}
+#gy-chat-dot{
+  position:absolute;top:2px;right:2px;
+  width:14px;height:14px;border-radius:50%;
+  background:#ff5a5a;border:2px solid var(--obsidian);
+}
+#gy-chat[data-open="true"] #gy-chat-dot,#gy-chat[data-seen="true"] #gy-chat-dot{display:none;}
+
+#gy-chat-panel{
+  position:absolute;bottom:76px;right:0;
+  width:min(380px,calc(100vw - 3rem));
+  height:min(560px,70vh);
+  display:flex;flex-direction:column;
+  background:var(--void);
+  border:1px solid var(--glass-border);
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,230,200,.06);
+  transform-origin:bottom right;
+  opacity:0;transform:translateY(12px) scale(.96);
+  visibility:hidden;pointer-events:none;
+  transition:opacity .28s ease,transform .28s cubic-bezier(.4,0,.2,1),visibility 0s linear .28s;
+}
+#gy-chat[data-open="true"] #gy-chat-panel{
+  opacity:1;transform:none;visibility:visible;pointer-events:auto;
+  transition:opacity .28s ease,transform .28s cubic-bezier(.4,0,.2,1),visibility 0s;
+}
+
+#gy-chat-panel header{
+  display:flex;align-items:center;gap:.65rem;
+  padding:.9rem 1rem;
+  background:linear-gradient(180deg,rgba(0,230,200,.14),rgba(0,230,200,.04));
+  border-bottom:1px solid var(--glass-border);
+}
+#gy-chat-panel header .gy-badge{
+  width:32px;height:32px;border-radius:50%;flex:0 0 32px;
+  background:linear-gradient(140deg,var(--teal),var(--cyan));
+  display:flex;align-items:center;justify-content:center;color:var(--obsidian);
+}
+#gy-chat-panel header .gy-badge svg{width:16px;height:16px;}
+#gy-chat-title{flex:1;min-width:0;}
+#gy-chat-title b{font-family:var(--font-display);font-size:1.15rem;letter-spacing:.04em;color:var(--white);display:block;line-height:1;}
+#gy-chat-title span{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);}
+#gy-chat-close{
+  width:30px;height:30px;border-radius:8px;flex:0 0 30px;
+  border:1px solid var(--glass-border);background:rgba(255,255,255,.04);
+  color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:1.1rem;line-height:1;
+  transition:color .2s,background .2s;
+}
+#gy-chat-close:hover{color:var(--white);background:rgba(255,255,255,.1);}
+
+#gy-chat-log{
+  flex:1;overflow-y:auto;
+  padding:1rem;display:flex;flex-direction:column;gap:.6rem;
+  background:
+    radial-gradient(60% 40% at 100% 0,rgba(0,230,200,.06),transparent 70%),
+    var(--void);
+}
+.gy-msg{
+  max-width:82%;padding:.6rem .8rem;border-radius:14px;
+  font-size:.82rem;line-height:1.5;color:var(--white);
+  white-space:pre-wrap;word-wrap:break-word;
+}
+.gy-msg-bot{align-self:flex-start;background:var(--surface);border:1px solid rgba(255,255,255,.06);border-bottom-left-radius:4px;}
+.gy-msg-user{align-self:flex-end;background:rgba(0,230,200,.16);border:1px solid rgba(0,230,200,.28);border-bottom-right-radius:4px;}
+.gy-msg-emergency{align-self:flex-start;background:rgba(255,140,0,.12);border:1px solid rgba(255,140,0,.35);color:rgba(255,220,190,.95);border-bottom-left-radius:4px;}
+.gy-msg-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem;}
+.gy-act{
+  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.42rem .7rem;border-radius:999px;
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.04em;
+  border:1px solid var(--teal-mid);background:rgba(0,230,200,.08);color:var(--teal);
+  text-decoration:none;transition:background .2s,border-color .2s;
+}
+.gy-act:hover{background:rgba(0,230,200,.18);border-color:var(--teal);}
+.gy-msg-emergency .gy-act{border-color:rgba(255,140,0,.5);background:rgba(255,140,0,.15);color:rgba(255,200,150,.95);}
+.gy-msg-emergency .gy-act:hover{background:rgba(255,140,0,.28);}
+
+.gy-typing{align-self:flex-start;display:flex;gap:4px;padding:.7rem .8rem;background:var(--surface);border-radius:14px;border-bottom-left-radius:4px;}
+.gy-typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:gy-bounce 1s infinite ease-in-out;}
+.gy-typing span:nth-child(2){animation-delay:.15s;}
+.gy-typing span:nth-child(3){animation-delay:.3s;}
+@keyframes gy-bounce{0%,80%,100%{transform:translateY(0);opacity:.4;}40%{transform:translateY(-5px);opacity:1;}}
+
+#gy-chat-quick{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem 1rem 0;}
+#gy-chat-quick:empty{display:none;}
+.gy-chip{
+  padding:.4rem .7rem;border-radius:999px;
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.03em;
+  border:1px solid var(--glass-border);background:rgba(255,255,255,.03);color:var(--white);
+  transition:border-color .2s,background .2s;
+}
+.gy-chip:hover{border-color:var(--teal);background:rgba(0,230,200,.1);color:var(--teal);}
+
+#gy-chat-form{display:flex;gap:.5rem;padding:.8rem 1rem 1rem;border-top:1px solid var(--glass-border);background:var(--void);}
+#gy-chat-input{
+  flex:1;min-width:0;
+  padding:.6rem .8rem;border-radius:10px;
+  border:1px solid var(--glass-border);background:rgba(255,255,255,.04);
+  color:var(--white);font-family:var(--font-body);font-size:.82rem;
+}
+#gy-chat-input::placeholder{color:var(--dimmer);}
+#gy-chat-input:focus{outline:none;border-color:var(--teal);background:rgba(0,230,200,.06);}
+#gy-chat-send{
+  width:40px;height:40px;flex:0 0 40px;border-radius:10px;
+  border:1px solid var(--glass-border);
+  background:linear-gradient(140deg,var(--teal),var(--cyan));color:var(--obsidian);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .2s;
+}
+#gy-chat-send:hover{transform:scale(1.06);}
+#gy-chat-send svg{width:16px;height:16px;}
+
+@media(max-width:767px){
+  #gy-chat{bottom:1rem;right:1rem;}
+  #gy-chat-panel{
+    position:fixed;inset:auto 0 0 0;
+    width:100%;height:auto;max-height:82vh;
+    border-radius:20px 20px 0 0;
+    transform:translateY(100%);
+  }
+  #gy-chat[data-open="true"] #gy-chat-panel{transform:none;}
+}
+@media(prefers-reduced-motion:reduce){
+  #gy-chat-panel,#gy-chat-launcher,#gy-chat-launcher svg,#gy-chat-send{transition:none;}
+  .gy-typing span{animation:none;}
+}
 </style>
 </head>
 
@@ -1502,9 +1649,9 @@ body::after{
     <div class="hero-cta-row" id="hero-cta">
       <a href="#contact-section" class="btn-primary-glow">Book Appointment</a>
       <a href="#services-section" class="btn-ghost">Explore Services</a>
-      <a href="tel:+233208894427" class="btn-ghost" style="display:flex;align-items:center;gap:.5rem;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 0117.5 2a2 2 0 012 2.18v3a2 2 0 01-1.45 1.94 12.5 12.5 0 01-3.92 1.18 12.5 12.5 0 01-3.18-3.92A2 2 0 0122 16.92z"/></svg>
-        020-889-4427
+      <a href="tel:+233200000000" class="btn-ghost" style="display:flex;align-items:center;gap:.5rem;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        020-000-0000
       </a>
     </div>
 
@@ -1867,7 +2014,7 @@ body::after{
       <div class="hours-divider"></div>
       <div class="hours-item">
         <span class="hours-day">After-Hours Line</span>
-        <span class="hours-time"><a href="tel:+233243329756" style="color:var(--teal);text-decoration:none;">024-332-9756</a></span>
+        <span class="hours-time"><a href="tel:+233240000000" style="color:var(--teal);text-decoration:none;">024-000-0000</a></span>
       </div>
       <div class="hours-divider"></div>
       <div class="hours-item" style="flex-direction:row;gap:1rem;align-items:center;">
@@ -1903,12 +2050,12 @@ body::after{
           <div style="flex:1;min-width:0;">
             <div class="info-label">Call Us</div>
             <div class="info-phones">
-              <a href="tel:+233208894427" class="info-phone-link">
-                <span class="info-phone-num">020-889-4427</span>
+              <a href="tel:+233200000000" class="info-phone-link">
+                <span class="info-phone-num">020-000-0000</span>
                 <span class="info-phone-cta">Call</span>
               </a>
-              <a href="tel:+233557890990" class="info-phone-link">
-                <span class="info-phone-num">055-789-0990</span>
+              <a href="tel:+233550000000" class="info-phone-link">
+                <span class="info-phone-num">055-000-0000</span>
                 <span class="info-phone-cta">Call</span>
               </a>
             </div>
@@ -1916,25 +2063,25 @@ body::after{
         </div>
 
         <!-- ── After-hours emergency -->
-        <a href="tel:+233243329756" class="info-card info-card-emergency" style="text-decoration:none;">
+        <a href="tel:+233240000000" class="info-card info-card-emergency" style="text-decoration:none;">
           <div class="info-icon info-icon-emergency">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,140,0,.9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
           <div>
             <div class="info-label" style="color:rgba(255,140,0,.7);">After-Hours Emergency</div>
-            <div class="info-value">024-332-9756</div>
+            <div class="info-value">024-000-0000</div>
             <div style="font-size:.65rem;color:rgba(255,140,0,.6);margin-top:.25rem;font-family:var(--font-mono);letter-spacing:.06em;">Available after 8 PM daily</div>
           </div>
         </a>
 
         <!-- ── Email -->
-        <a href="mailto:oasismedical@visitingnursegh.com" class="info-card" style="text-decoration:none;">
+        <a href="mailto:info@graceyardhospital.com" class="info-card" style="text-decoration:none;">
           <div class="info-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e6c8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
           <div style="min-width:0;">
             <div class="info-label">Email</div>
-            <div class="info-value" style="word-break:break-word;font-size:.85rem;">oasismedical@visitingnursegh.com</div>
+            <div class="info-value" style="word-break:break-word;font-size:.85rem;">info@graceyardhospital.com</div>
           </div>
         </a>
 
@@ -2063,17 +2210,17 @@ body::after{
       <div class="footer-brand-name">Grace Yard<span> Hospital</span></div>
       <p class="footer-brand-tagline">Your health. Our purpose.<br/>Compassionate care, right here in Afienya.</p>
       <div class="footer-brand-contacts">
-        <a href="tel:+233208894427" class="fbc-item">
+        <a href="tel:+233200000000" class="fbc-item">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 010 4.18 2 2 0 012 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.69 6.69l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-          020-889-4427
+          020-000-0000
         </a>
-        <a href="tel:+233557890990" class="fbc-item">
+        <a href="tel:+233550000000" class="fbc-item">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 010 4.18 2 2 0 012 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.69 6.69l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-          055-789-0990
+          055-000-0000
         </a>
-        <a href="mailto:oasismedical@visitingnursegh.com" class="fbc-item">
+        <a href="mailto:info@graceyardhospital.com" class="fbc-item">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          oasismedical@visitingnursegh.com
+          info@graceyardhospital.com
         </a>
         <span class="fbc-item">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -2140,9 +2287,9 @@ body::after{
         </span>
       </div>
       <div class="footer-col-title" style="color:rgba(255,140,0,.7);border-color:rgba(255,140,0,.12);">Emergency Line</div>
-      <a href="tel:+233243329756" class="fbc-item" style="color:rgba(255,160,0,.7);font-size:.72rem;">
+      <a href="tel:+233240000000" class="fbc-item" style="color:rgba(255,160,0,.7);font-size:.72rem;">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        024-332-9756
+        024-000-0000
       </a>
     </div>
 
@@ -2157,6 +2304,32 @@ body::after{
     </div>
   </div>
 </footer>
+
+<!-- ── CHAT WIDGET ────────────────────────────────────────── -->
+<div id="gy-chat" data-open="false" data-seen="false">
+  <div id="gy-chat-panel" role="dialog" aria-label="Grace Yard Hospital assistant" aria-modal="false">
+    <header>
+      <span class="gy-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </span>
+      <span id="gy-chat-title"><b>Grace Yard Assistant</b><span>Typically replies instantly</span></span>
+      <button id="gy-chat-close" type="button" aria-label="Close chat">&times;</button>
+    </header>
+    <div id="gy-chat-log" aria-live="polite"></div>
+    <div id="gy-chat-quick"></div>
+    <form id="gy-chat-form" autocomplete="off">
+      <input id="gy-chat-input" type="text" aria-label="Type your message" placeholder="Type a message…"/>
+      <button id="gy-chat-send" type="submit" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </div>
+  <button id="gy-chat-launcher" type="button" aria-label="Open chat" aria-expanded="false" aria-controls="gy-chat-panel">
+    <span id="gy-chat-dot"></span>
+    <svg class="gy-ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+    <svg class="gy-ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+</div>
 
 <!-- ── SCRIPTS ────────────────────────────────────────────── -->
 <script>
@@ -2609,6 +2782,233 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(target){ e.preventDefault(); target.scrollIntoView({ behavior:'smooth' }); }
   });
 });
+
+/* ── CHAT WIDGET ─────────────────────────────────────────── */
+/* Placeholder contact details — replace with the real ones in one place. */
+const GY_CHAT={
+  phone:'+233200000000',        phoneDisplay:'020-000-0000',
+  emergencyPhone:'+233240000000', emergencyDisplay:'024-000-0000',
+  whatsapp:'233200000000',       // digits only, no "+"
+  mapsUrl:'https://maps.google.com/?q=EMEFS+Estate+Police+Station,+Tema-Akosombo+Highway,+Afienya-Mataheko,+Ghana'
+};
+const gyWrap=document.getElementById('gy-chat');
+const gyPanel=document.getElementById('gy-chat-panel');
+const gyLog=document.getElementById('gy-chat-log');
+const gyQuick=document.getElementById('gy-chat-quick');
+const gyForm=document.getElementById('gy-chat-form');
+const gyInput=document.getElementById('gy-chat-input');
+const gyLauncher=document.getElementById('gy-chat-launcher');
+const gyClose=document.getElementById('gy-chat-close');
+const gyRM=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+const gyWA='https://wa.me/'+GY_CHAT.whatsapp+'?text='+encodeURIComponent('Hello Grace Yard Hospital, I have a question.');
+
+const gyActCall={label:'Call us',kind:'link',href:'tel:'+GY_CHAT.phone};
+const gyActWA={label:'WhatsApp',kind:'link',href:gyWA};
+const gyActBook={label:'Open booking form',kind:'booking'};
+
+const gyIntents=[
+  {keys:['emergency','urgent','ambulance','accident','critical','severe','bleeding','collapsed','unconscious'],
+   emergency:true,
+   reply:()=>({text:'If this is a medical emergency, call our after-hours line now — it is answered after 8 PM daily. During the day, come straight to the hospital.',
+     actions:[{label:'Call '+GY_CHAT.emergencyDisplay,kind:'link',href:'tel:'+GY_CHAT.emergencyPhone}]})},
+
+  {rx:/\bhow (are|r) (you|u|things|you doing|you today)\b|how's it going|hows it going|how do you do/,
+   reply:()=>({text:"I'm doing well, thanks for asking! I'm here to help you with anything about Grace Yard Hospital. What can I do for you?"})},
+
+  {keys:['price','prices','cost','fee','fees','how much','charge','insurance','nhis'],
+   reply:()=>({text:'Fees vary by service, so the team gives you exact pricing based on what you need. Please call or message us on WhatsApp for current rates.',
+     actions:[gyActCall,gyActWA]})},
+
+  {keys:['book','booking','appointment','appointmnet','consult','consultation','schedule','register','see a doctor','see the doctor','reserve'],
+   reply:(raw)=>{
+     const svc=gyDetectService(raw);
+     return {text:'I can take you to the booking form'+(svc?' with "'+svc.replace(/ \(.*\)/,'')+'" selected':'')+' — fill in your details and our team confirms within one business day.',
+       actions:[svc?{label:'Open booking form',kind:'booking',service:svc}:gyActBook,gyActCall]};
+   }},
+
+  {keys:['hour','hours','open','opening','close','closing','time','when are you','what time','today','weekend','sunday','saturday'],
+   reply:()=>({text:'Opening hours:\n• Monday – Saturday: 8:00 AM – 8:00 PM\n• Sunday: closed — call ahead for urgent needs\n• After-hours line: available after 8 PM daily'})},
+
+  {keys:['where','location','located','address','directions','direction','map','find you','how do i get','get there','area'],
+   reply:()=>({text:'Grace Yard Hospital is off the Tema-Akosombo Highway, at EMEFS Estate Police Station, Afienya-Mataheko, Greater Accra.',
+     actions:[{label:'Get directions',kind:'link',href:GY_CHAT.mapsUrl}]})},
+
+  {keys:['service','services','clinic','treat','specialist','dental','dentist','lab','laboratory','pharmacy','scan','x-ray','xray','ultrasound','imaging','paediatric','pediatric','children','physio','physical therapy','gynae','gynaecology','obstetric','pregnan','antenatal','pain management'],
+   reply:()=>({text:'We offer General & Specialist clinics, Obstetrics & Gynaecology, Paediatrics, Pain Management, Physical Therapy, Dental Care, Ultrasound & X-Ray imaging, plus an in-house Pharmacy and Laboratory.',
+     actions:[{label:'See all services',kind:'scroll',sel:'#services-section'},gyActBook]})},
+
+  {keys:['call','phone','contact','number','reach','whatsapp','speak','talk','someone','agent','human','representative','support'],
+   reply:()=>({text:'You can reach our team directly:',
+     actions:[gyActCall,gyActWA]})},
+
+  {rx:/\b(help|assist|assistance|support me|need (a hand|help|assistance)|can you help|i need your help)\b/,
+   reply:()=>({text:'Of course — I can help with our opening hours, directions to the hospital, the services we offer, pricing questions, or booking an appointment. What do you need?'})},
+
+  {rx:/\b(hi|hey|hiya|hello|yo|howdy|good (morning|afternoon|evening|day))\b/,
+   reply:()=>({text:'Hello! I can help with opening hours, our location, services, or booking an appointment. What do you need?'})},
+
+  {keys:['thank','thx','appreciate','cheers','much obliged'],
+   reply:()=>({text:"You're welcome! Anything else I can help with?"})},
+
+  {rx:/\b(bye|goodbye|good bye|see ya|see you later|farewell|catch you later)\b|^take care/,
+   reply:()=>({text:'Thanks for stopping by. Take care, and we hope to see you at Grace Yard Hospital soon!'})}
+];
+
+const gyDefaultQuick=[
+  {label:'Opening hours',send:'opening hours'},
+  {label:'Location',send:'where are you located'},
+  {label:'Book appointment',send:'book an appointment'},
+  {label:'Talk to us',send:'talk to someone'},
+  {label:'Emergency',send:'emergency'}
+];
+
+function gyEsc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+function gyDetectService(raw){
+  const t=(raw||'').toLowerCase();
+  const map=[
+    ['dental','Dental Care'],['dentist','Dental Care'],
+    ['paediatric','Paediatrics'],['pediatric','Paediatrics'],['my child','Paediatrics'],['my son','Paediatrics'],['my daughter','Paediatrics'],
+    ['physio','Physical Therapy'],['physical therapy','Physical Therapy'],
+    ['pain','Pain Management'],
+    ['ultrasound','Ultrasound & X-Ray Imaging'],['x-ray','Ultrasound & X-Ray Imaging'],['xray','Ultrasound & X-Ray Imaging'],['scan','Ultrasound & X-Ray Imaging'],['imaging','Ultrasound & X-Ray Imaging'],
+    ['lab','Laboratory'],['blood test','Laboratory'],
+    ['pharmac','Pharmacy'],
+    ['gynae','Obstetrics & Gynaecology'],['obstetric','Obstetrics & Gynaecology'],['pregnan','Obstetrics & Gynaecology'],['antenatal','Obstetrics & Gynaecology'],
+    ['cardio','Specialist Clinic (Cardiology & Urology)'],['urolog','Specialist Clinic (Cardiology & Urology)'],['specialist','Specialist Clinic (Cardiology & Urology)'],
+    ['general','General Clinic']
+  ];
+  for(const pair of map){ if(t.includes(pair[0])) return pair[1]; }
+  return '';
+}
+
+function gyMatch(raw){
+  const t=raw.toLowerCase();
+  for(const it of gyIntents){
+    if(it.rx && it.rx.test(t)) return it;
+    if(it.keys && it.keys.some(k=>t.includes(k))) return it;
+  }
+  return null;
+}
+
+function gyRenderActions(box,actions){
+  if(!actions||!actions.length) return;
+  const row=document.createElement('div');
+  row.className='gy-msg-actions';
+  actions.forEach(a=>{
+    let el;
+    if(a.kind==='link'){
+      el=document.createElement('a');
+      el.href=a.href;el.className='gy-act';
+      if(a.href.indexOf('http')===0){ el.target='_blank'; el.rel='noopener noreferrer'; }
+    }else{
+      el=document.createElement('button');
+      el.type='button';el.className='gy-act';
+      el.addEventListener('click',()=>{
+        if(a.kind==='booking') gyGoBooking(a.service);
+        else if(a.kind==='scroll') gyGoScroll(a.sel);
+      });
+    }
+    el.textContent=a.label;
+    row.appendChild(el);
+  });
+  box.appendChild(row);
+}
+
+function gyAppend(kind,text,actions){
+  const box=document.createElement('div');
+  box.className='gy-msg '+(kind==='user'?'gy-msg-user':kind==='emergency'?'gy-msg-emergency':'gy-msg-bot');
+  box.innerHTML=gyEsc(text);
+  gyRenderActions(box,actions);
+  gyLog.appendChild(box);
+  gyLog.scrollTop=gyLog.scrollHeight;
+  return box;
+}
+
+function gyRenderQuick(items){
+  gyQuick.innerHTML='';
+  (items||gyDefaultQuick).forEach(q=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='gy-chip';b.textContent=q.label;
+    b.addEventListener('click',()=>gyHandle(q.send||q.label));
+    gyQuick.appendChild(b);
+  });
+}
+
+function gyGoScroll(sel){
+  const t=document.querySelector(sel);
+  gySetOpen(false);
+  if(t) t.scrollIntoView({behavior:'smooth'});
+}
+
+function gyGoBooking(service){
+  const wrap=document.getElementById('booking-form-wrap');
+  gySetOpen(false);
+  if(!wrap) return;
+  wrap.scrollIntoView({behavior:'smooth'});
+  if(service){
+    const sel=document.getElementById('f-service');
+    if(sel){
+      const opt=[...sel.options].find(o=>o.value===service||o.text===service);
+      if(opt){ sel.value=opt.value; sel.dispatchEvent(new Event('change')); }
+    }
+  }
+  const first=document.getElementById('f-fname');
+  if(first) setTimeout(()=>first.focus(),600);
+}
+
+let gyBusy=false;
+function gyHandle(raw){
+  const text=(raw||'').trim();
+  if(!text||gyBusy) return;
+  gyAppend('user',text);
+  gyInput.value='';
+  gyBusy=true;
+  const typing=document.createElement('div');
+  typing.className='gy-typing';
+  typing.innerHTML='<span></span><span></span><span></span>';
+  gyLog.appendChild(typing);
+  gyLog.scrollTop=gyLog.scrollHeight;
+  const it=gyMatch(text);
+  const done=()=>{
+    typing.remove();
+    if(it){ const r=it.reply(text); gyAppend(it.emergency?'emergency':'bot',r.text,r.actions); }
+    else{
+      gyAppend('bot',"I'm not sure about that one. You can call us, message on WhatsApp, or book a consultation and the team will help.",
+        [gyActCall,gyActWA,gyActBook]);
+    }
+    gyRenderQuick();
+    gyBusy=false;
+  };
+  if(gyRM) done(); else setTimeout(done,450);
+}
+
+let gyGreeted=false;
+function gySetOpen(open){
+  gyWrap.dataset.open=open?'true':'false';
+  gyLauncher.setAttribute('aria-expanded',open?'true':'false');
+  gyLauncher.setAttribute('aria-label',open?'Close chat':'Open chat');
+  if(open){
+    gyWrap.dataset.seen='true';
+    try{localStorage.setItem('gy-chat-seen','1');}catch(e){}
+    if(!gyGreeted){
+      gyGreeted=true;
+      gyAppend('bot','Hi, welcome to Grace Yard Hospital. I can help with opening hours, directions, our services, or booking an appointment.');
+      gyRenderQuick();
+    }
+    setTimeout(()=>gyInput.focus(),gyRM?0:300);
+  }else{
+    gyLauncher.focus();
+  }
+}
+
+gyLauncher.addEventListener('click',()=>gySetOpen(gyWrap.dataset.open!=='true'));
+gyClose.addEventListener('click',()=>gySetOpen(false));
+gyForm.addEventListener('submit',e=>{ e.preventDefault(); gyHandle(gyInput.value); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&gyWrap.dataset.open==='true') gySetOpen(false); });
+const gyMenuBtn=document.getElementById('mobile-menu-btn');
+if(gyMenuBtn) gyMenuBtn.addEventListener('click',()=>{ if(gyWrap.dataset.open==='true') gySetOpen(false); });
+try{ if(localStorage.getItem('gy-chat-seen')) gyWrap.dataset.seen='true'; }catch(e){}
 </script>
 </body>
 </html>
