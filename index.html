@@ -87,7 +87,7 @@ body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:rgba(0,2
   gap:2.5rem;
 }
 .loader-glyph{
-  position:relative;width:120px;height:120px;
+  position:relative;width:150px;height:150px;
 }
 .loader-glyph svg{
   position:absolute;inset:0;width:100%;height:100%;
@@ -100,21 +100,52 @@ body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:rgba(0,2
   animation:spin-slow 4s linear infinite reverse;
   transform-origin:center;
 }
-.ring-pulse{
-  animation:pulse-ring 2s ease-in-out infinite;
-  transform-origin:center;
-}
 @keyframes spin-slow{to{transform:rotate(360deg);}}
-@keyframes pulse-ring{
-  0%,100%{opacity:.4;transform:scale(.92);}
-  50%{opacity:1;transform:scale(1.06);}
+/* Logo assembly: the leaves start folded together like a bud, open out,
+   then the cross rises up between them. All three layers share the same
+   canvas (logo-mark.png's crop) so they stack exactly. */
+.loader-logo{
+  position:absolute;left:50%;top:50%;
+  width:60%;aspect-ratio:338/306;
+  transform:translate(-50%,-52%);
 }
-.loader-cross{
-  animation:cross-glow 2s ease-in-out infinite alternate;
+.loader-logo img{
+  position:absolute;top:0;left:0;width:100%;height:auto;
 }
-@keyframes cross-glow{
-  from{filter:drop-shadow(0 0 4px var(--teal));}
-  to{filter:drop-shadow(0 0 16px var(--teal)) drop-shadow(0 0 32px var(--cyan));}
+/* Clip at the leaf base so the cross looks like it grows out of the ground */
+.ll-cross-wrap{position:absolute;inset:0 0 3% 0;overflow:hidden;}
+.ll-cross{
+  animation:
+    ll-rise 1.1s cubic-bezier(.22,1,.36,1) .8s both,
+    ll-glow 2s ease-in-out 1.9s infinite alternate;
+}
+.ll-leaf{z-index:1;}
+.ll-leaf-l{
+  transform-origin:47% 97%;
+  --ll-closed:rotate(52deg);
+  animation:ll-open 1.3s cubic-bezier(.34,1.4,.64,1) .1s both;
+}
+.ll-leaf-r{
+  transform-origin:53% 97%;
+  --ll-closed:rotate(-52deg);
+  animation:ll-open 1.3s cubic-bezier(.34,1.4,.64,1) .1s both;
+}
+@keyframes ll-open{
+  0%{opacity:0;transform:var(--ll-closed) scale(.6);}
+  20%{opacity:1;transform:var(--ll-closed) scale(1);}
+  100%{opacity:1;transform:none;}
+}
+@keyframes ll-rise{
+  0%{opacity:0;transform:translateY(55%);}
+  25%{opacity:1;}
+  100%{opacity:1;transform:none;}
+}
+@keyframes ll-glow{
+  from{filter:drop-shadow(0 0 2px rgba(255,51,51,.35));}
+  to{filter:drop-shadow(0 0 10px rgba(255,51,51,.6)) drop-shadow(0 0 22px rgba(255,51,51,.25));}
+}
+@media(prefers-reduced-motion:reduce){
+  .ll-cross,.ll-leaf-l,.ll-leaf-r{animation:none;}
 }
 .loader-info{
   display:flex;flex-direction:column;align-items:center;gap:.75rem;
@@ -197,6 +228,8 @@ body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:rgba(0,2
   color:var(--white);transition:color .3s;
 }
 .nav-logo-text span{color:var(--teal);}
+.nav-logo-mark{height:38px;width:auto;flex-shrink:0;}
+@media(max-width:767px){ .nav-logo-mark{height:30px;} }
 .nav-link{
   font-size:.8rem;font-weight:600;letter-spacing:.12em;
   text-transform:uppercase;color:var(--muted);
@@ -954,6 +987,7 @@ footer{
 @media(max-width:500px){
   .footer-grid{grid-template-columns:1fr;gap:2rem;}
 }
+.footer-logo{display:block;height:56px;width:auto;margin-bottom:1rem;}
 .footer-brand-name{
   font-family:var(--font-display);font-size:1.6rem;
   letter-spacing:.1em;line-height:1;margin-bottom:.4rem;
@@ -1409,6 +1443,49 @@ body::after{
 }
 #gy-chat[data-open="true"] #gy-chat-dot,#gy-chat[data-seen="true"] #gy-chat-dot{display:none;}
 
+/* "Need help?" speech bubble above the launcher */
+#gy-chat-nudge{
+  position:absolute;bottom:76px;right:0;
+  display:flex;align-items:flex-start;gap:.35rem;
+  width:max-content;max-width:min(250px,calc(100vw - 2rem));
+  padding:.75rem .6rem .75rem .95rem;
+  background:var(--surface);
+  border:1px solid rgba(0,230,200,.28);
+  border-radius:16px;border-bottom-right-radius:4px;
+  box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 24px rgba(0,230,200,.12);
+  transform-origin:bottom right;
+  opacity:0;transform:translateY(10px) scale(.85);
+  visibility:hidden;pointer-events:none;
+  transition:opacity .3s ease,transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s linear .4s;
+}
+/* tail pointing down at the launcher */
+#gy-chat-nudge::after{
+  content:'';position:absolute;bottom:-7px;right:22px;
+  width:12px;height:12px;
+  background:var(--surface);
+  border-right:1px solid rgba(0,230,200,.28);
+  border-bottom:1px solid rgba(0,230,200,.28);
+  transform:rotate(45deg);
+}
+#gy-chat[data-nudge="true"]:not([data-seen="true"]):not([data-open="true"]) #gy-chat-nudge{
+  opacity:1;transform:none;visibility:visible;pointer-events:auto;
+  transition:opacity .3s ease,transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s;
+}
+#gy-chat-nudge-open{
+  background:none;border:0;padding:0;text-align:left;cursor:pointer;
+  color:var(--white);font-family:var(--font-body);
+}
+#gy-chat-nudge-open b{display:block;font-size:.92rem;font-weight:700;line-height:1.25;}
+#gy-chat-nudge-open span{display:block;margin-top:.2rem;font-size:.75rem;line-height:1.4;color:var(--muted);}
+#gy-chat-nudge-open:hover b{color:var(--teal);}
+#gy-chat-nudge-x{
+  flex-shrink:0;width:22px;height:22px;margin-top:-.2rem;
+  border:0;border-radius:50%;background:none;cursor:pointer;
+  color:var(--muted);font-size:1.1rem;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+#gy-chat-nudge-x:hover{color:var(--white);background:rgba(255,255,255,.08);}
+
 #gy-chat-panel{
   position:absolute;bottom:76px;right:0;
   width:min(380px,calc(100vw - 3rem));
@@ -1524,7 +1601,7 @@ body::after{
   #gy-chat[data-open="true"] #gy-chat-panel{transform:none;}
 }
 @media(prefers-reduced-motion:reduce){
-  #gy-chat-panel,#gy-chat-launcher,#gy-chat-launcher svg,#gy-chat-send{transition:none;}
+  #gy-chat-panel,#gy-chat-launcher,#gy-chat-launcher svg,#gy-chat-send,#gy-chat-nudge{transition:none!important;}
   .gy-typing span{animation:none;}
 }
 </style>
@@ -1564,15 +1641,12 @@ body::after{
     <svg class="ring-inner" viewBox="0 0 120 120" fill="none">
       <circle cx="60" cy="60" r="44" stroke="rgba(0,230,200,.3)" stroke-width="1" stroke-dasharray="4 8"/>
     </svg>
-    <!-- Pulse ring -->
-    <svg class="ring-pulse" viewBox="0 0 120 120" fill="none">
-      <circle cx="60" cy="60" r="32" stroke="rgba(0,230,200,.4)" stroke-width="1"/>
-    </svg>
-    <!-- Center cross -->
-    <svg class="loader-cross" viewBox="0 0 120 120" fill="none">
-      <rect x="54" y="36" width="12" height="48" rx="2" fill="#00e6c8"/>
-      <rect x="36" y="54" width="48" height="12" rx="2" fill="#00e6c8"/>
-    </svg>
+    <!-- Logo: leaves open, cross rises between them -->
+    <div class="loader-logo" aria-hidden="true">
+      <div class="ll-cross-wrap"><img class="ll-cross" src="logo-cross.png" alt=""/></div>
+      <img class="ll-leaf ll-leaf-l" src="logo-leaf-left.png" alt=""/>
+      <img class="ll-leaf ll-leaf-r" src="logo-leaf-right.png" alt=""/>
+    </div>
   </div>
 
   <div class="loader-info">
@@ -1595,11 +1669,7 @@ body::after{
 <header id="navbar">
   <div class="inner" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
     <a href="#hero" style="display:flex;align-items:center;gap:.65rem;text-decoration:none;">
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-        <rect width="28" height="28" rx="4" fill="rgba(0,230,200,.1)" stroke="rgba(0,230,200,.3)"/>
-        <rect x="12" y="5" width="4" height="18" rx="1.5" fill="#00e6c8"/>
-        <rect x="5" y="12" width="18" height="4" rx="1.5" fill="#00e6c8"/>
-      </svg>
+      <img class="nav-logo-mark" src="logo-mark.png" alt="" width="42" height="38"/>
       <div class="nav-logo-text">Grace Yard<span> Hospital</span></div>
     </a>
 
@@ -2207,6 +2277,7 @@ body::after{
 
     <!-- Brand column -->
     <div>
+      <img class="footer-logo" src="logo-mark.png" alt="" width="62" height="56"/>
       <div class="footer-brand-name">Grace Yard<span> Hospital</span></div>
       <p class="footer-brand-tagline">Your health. Our purpose.<br/>Compassionate care, right here in Afienya.</p>
       <div class="footer-brand-contacts">
@@ -2324,6 +2395,13 @@ body::after{
       </button>
     </form>
   </div>
+  <div id="gy-chat-nudge">
+    <button id="gy-chat-nudge-open" type="button" aria-controls="gy-chat-panel">
+      <b>Need any help? 👋</b>
+      <span>Ask about our hours, services or booking an appointment.</span>
+    </button>
+    <button id="gy-chat-nudge-x" type="button" aria-label="Dismiss">&times;</button>
+  </div>
   <button id="gy-chat-launcher" type="button" aria-label="Open chat" aria-expanded="false" aria-controls="gy-chat-panel">
     <span id="gy-chat-dot"></span>
     <svg class="gy-ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
@@ -2354,6 +2432,13 @@ document.getElementById('fyear').textContent=new Date().getFullYear();
 const preloader=document.getElementById('preloader');
 const loaderNum=document.getElementById('loader-num');
 const loaderBar=document.getElementById('loader-bar');
+/* Hold the preloader until the logo has finished assembling (cross risen) */
+const logoReady=new Promise(res=>{
+  const cross=document.querySelector('.ll-cross');
+  if(!cross||window.matchMedia('(prefers-reduced-motion:reduce)').matches) return res();
+  cross.addEventListener('animationend',e=>{ if(e.animationName==='ll-rise') res(); });
+  setTimeout(res,2600);
+});
 let progress=0;
 const loadInterval=setInterval(()=>{
   const step=Math.random()*3+1;
@@ -2362,7 +2447,7 @@ const loadInterval=setInterval(()=>{
   loaderBar.style.width=progress+'%';
   if(progress>=100){
     clearInterval(loadInterval);
-    setTimeout(startIntro,350);
+    logoReady.then(()=>setTimeout(startIntro,350));
   }
 },28);
 
@@ -2990,7 +3075,6 @@ function gySetOpen(open){
   gyLauncher.setAttribute('aria-label',open?'Close chat':'Open chat');
   if(open){
     gyWrap.dataset.seen='true';
-    try{localStorage.setItem('gy-chat-seen','1');}catch(e){}
     if(!gyGreeted){
       gyGreeted=true;
       gyAppend('bot','Hi, welcome to Grace Yard Hospital. I can help with opening hours, directions, our services, or booking an appointment.');
@@ -3008,7 +3092,14 @@ gyForm.addEventListener('submit',e=>{ e.preventDefault(); gyHandle(gyInput.value
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&gyWrap.dataset.open==='true') gySetOpen(false); });
 const gyMenuBtn=document.getElementById('mobile-menu-btn');
 if(gyMenuBtn) gyMenuBtn.addEventListener('click',()=>{ if(gyWrap.dataset.open==='true') gySetOpen(false); });
-try{ if(localStorage.getItem('gy-chat-seen')) gyWrap.dataset.seen='true'; }catch(e){}
+/* Unread dot + "Need help?" bubble: shown on every page load until the chat
+   is first opened (deliberately not persisted, so a refresh brings them back) */
+document.getElementById('gy-chat-nudge-open').addEventListener('click',()=>gySetOpen(true));
+document.getElementById('gy-chat-nudge-x').addEventListener('click',()=>{
+  gyWrap.dataset.nudge='dismissed';
+  gyLauncher.focus();
+});
+setTimeout(()=>{ if(gyWrap.dataset.nudge!=='dismissed') gyWrap.dataset.nudge='true'; },4500);
 </script>
 </body>
 </html>
