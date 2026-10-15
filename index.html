@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Grace Yard Hospital — Afienya, Ghana</title>
 <meta name="description" content="Grace Yard Hospital – Premium, compassionate healthcare in Afienya, Greater Accra. Book an appointment today."/>
+<link rel="icon" type="image/png" href="images/favicon.png"/>
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
 
 <!-- Tailwind -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
@@ -185,25 +187,24 @@
           <div class="hex-ring hex-ring-2"></div>
           <div class="hex-ring hex-ring-3"></div>
           <div class="hex-center">
-            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
-              <rect x="26" y="8" width="8" height="44" rx="3" fill="#00e6c8"/>
-              <rect x="8" y="26" width="44" height="8" rx="3" fill="#00e6c8"/>
-              <circle cx="30" cy="30" r="29" stroke="rgba(0,230,200,.3)" stroke-width="1"/>
-            </svg>
+            <img class="hex-logo" src="images/logo-mark.png" alt="" width="96" height="87"/>
           </div>
         </div>
 
-        <div class="hex-data-point" style="top:8%;left:0;">
+        <div class="hex-data-point hdp-rating" tabindex="0" style="top:8%;left:0;">
           <span class="hdp-num">4.3★</span>
           <span class="hdp-lbl">Patient Rating</span>
+          <span class="hdp-info">Rated 4.3 out of 5 by our patients. Thank you for trusting us with your care.</span>
         </div>
-        <div class="hex-data-point" style="bottom:12%;right:0;">
+        <div class="hex-data-point hdp-days" tabindex="0" style="bottom:12%;right:0;">
           <span class="hdp-num">7×</span>
           <span class="hdp-lbl">Days a Week</span>
+          <span class="hdp-info">Open Mon–Sat, 8 AM–8 PM, with a 24/7 emergency line every day.</span>
         </div>
-        <div class="hex-data-point" style="bottom:0%;left:15%;">
+        <div class="hex-data-point hdp-lab" tabindex="0" style="bottom:0%;left:15%;">
           <span class="hdp-num">Lab</span>
           <span class="hdp-lbl">On-Site Testing</span>
+          <span class="hdp-info">Blood tests, urinalysis, malaria testing and more, with fast results.</span>
         </div>
       </div>
 
@@ -618,6 +619,9 @@
         <p class="form-sub">// Fill in your details below</p>
 
         <form id="booking-form" novalidate>
+          <!-- Spam trap: hidden from visitors; bots that fill it are rejected by the booking API -->
+          <input type="text" id="f-website" tabindex="-1" autocomplete="off" aria-hidden="true"
+                 style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" for="f-fname">First Name *</label>

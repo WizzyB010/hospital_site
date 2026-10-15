@@ -421,7 +421,11 @@ function checkField(id,errId,test){
   return ok;
 }
 
-form.addEventListener('submit',e=>{
+/* Requests go to the hospital system's "Website Requests" inbox. The API only
+   accepts them from origins listed in its PUBLIC_SITE_ORIGINS env var. */
+const BOOKING_API='https://hospital-system-api-nbjw.onrender.com/api/public/appointment-requests';
+
+form.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=[
     checkField('f-fname','err-fname',v=>v.trim().length>0),
@@ -431,8 +435,31 @@ form.addEventListener('submit',e=>{
     checkField('f-date','err-date',v=>v!==''),
   ];
   if(v.every(Boolean)){
-    form.style.display='none';
-    formSuccess.classList.add('show');
+    const btn=form.querySelector('.form-submit');
+    const btnLabel=btn.querySelector('span');
+    const btnText=btnLabel.textContent;
+    const val=id=>document.getElementById(id).value.trim();
+    btn.disabled=true;
+    btnLabel.textContent='Sending…';
+    try{
+      const res=await fetch(BOOKING_API,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          firstName:val('f-fname'), lastName:val('f-lname'), phone:val('f-phone'),
+          department:val('f-service'), preferredDate:val('f-date'),
+          preferredTime:val('f-time')||undefined, message:val('f-notes')||undefined,
+          website:val('f-website')
+        })
+      });
+      if(!res.ok) throw new Error(String(res.status));
+      form.style.display='none';
+      formSuccess.classList.add('show');
+    }catch(err){
+      alert('Sorry, we could not send your request. Please call us on 020-000-0000.');
+      btn.disabled=false;
+      btnLabel.textContent=btnText;
+    }
   }
 });
 

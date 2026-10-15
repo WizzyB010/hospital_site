@@ -507,7 +507,6 @@ body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:rgba(0,2
 .hex-ring{
   position:absolute;border-radius:50%;
   border:1px solid;
-  animation:hex-rotate linear infinite;
 }
 .hex-ring-1{
   width:90%;height:90%;
@@ -545,6 +544,61 @@ body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:rgba(0,2
 }
 .hdp-num{font-family:var(--font-display);font-size:1.5rem;color:var(--teal);}
 .hdp-lbl{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.hex-logo{width:96px;height:auto;}
+.hdp-info{display:none;}
+
+/* Wide screens: visibly spinning rings, bobbing logo, and stat cards that
+   grow and reveal a short note on hover/focus. Rings are uniform circles, so
+   each gets a bright arc + orbiting dot to make the rotation readable. */
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+  .hex-ring{animation:hex-rotate linear infinite;}
+  .hex-ring-1{animation-duration:20s;border-top-color:rgba(0,230,200,.55);}
+  .hex-ring-2{animation-duration:15s;animation-direction:reverse;border-right-color:rgba(0,230,200,.45);}
+  .hex-ring-3{animation-duration:10s;border-bottom-color:rgba(0,230,200,.6);}
+  .hex-ring::after{
+    content:'';position:absolute;
+    width:7px;height:7px;border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 10px var(--teal),0 0 22px var(--teal-glow);
+  }
+  .hex-ring-1::after{top:-4px;left:calc(50% - 3.5px);}
+  .hex-ring-2::after{right:-4px;top:calc(50% - 3.5px);width:5px;height:5px;}
+  .hex-ring-3::after{bottom:-4px;left:calc(50% - 3.5px);}
+
+  .hex-logo{animation:hex-bob 3.2s ease-in-out infinite;}
+  @keyframes hex-bob{
+    0%,100%{transform:translateY(6px);filter:drop-shadow(0 4px 8px rgba(0,230,200,.15));}
+    50%{transform:translateY(-8px);filter:drop-shadow(0 16px 18px rgba(0,230,200,.25));}
+  }
+}
+@media(min-width:1024px){
+  .hex-data-point{
+    cursor:default;
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .3s,box-shadow .3s;
+  }
+  .hdp-rating{transform-origin:top left;}
+  .hdp-days{transform-origin:bottom right;}
+  .hdp-lab{transform-origin:bottom left;}
+  /* width:0 + min-width:100% keeps the note from widening the card */
+  .hdp-info{
+    display:block;width:0;min-width:100%;
+    max-height:0;opacity:0;overflow:hidden;
+    font-family:var(--font-body);font-size:.72rem;line-height:1.45;
+    color:rgba(255,255,255,.72);
+    transition:max-height .35s ease,opacity .25s ease,margin-top .35s ease;
+  }
+  .hex-data-point:hover,.hex-data-point:focus-visible{
+    z-index:2;transform:scale(1.12);outline:none;
+    border-color:rgba(0,230,200,.45);
+    box-shadow:0 14px 44px rgba(0,0,0,.5),0 0 28px rgba(0,230,200,.15);
+  }
+  .hex-data-point:hover .hdp-info,.hex-data-point:focus-visible .hdp-info{
+    max-height:6rem;opacity:1;margin-top:.35rem;
+  }
+}
+@media(min-width:1024px) and (prefers-reduced-motion:reduce){
+  .hex-data-point,.hdp-info{transition:none;}
+}
 
 /* ── SCROLL SHOWCASE ────────────────────────────────────────── */
 #scroll-showcase{
@@ -1030,7 +1084,7 @@ footer{
 /* Tablet (iPad) */
 @media(max-width:1023px){
   .about-grid{grid-template-columns:1fr;gap:3rem;}
-  .about-visual{max-width:360px;margin:0 auto;}
+  .about-visual{width:100%;max-width:360px;margin:0 auto;}
   .contact-grid{grid-template-columns:1fr;}
   
   .hero-title{font-size:clamp(2.8rem,8vw,6rem);}
