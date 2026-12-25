@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>About Us — Grace Yard Hospital, Afienya, Ghana</title>
+<meta name="description" content="Learn more about Grace Yard Hospital in Afienya-Mataheko, Greater Accra — our story, mission, values, clinical services, and serene medical environment."/>
+<link rel="icon" type="image/png" href="images/favicon.png"/>
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
+
+<!-- Tailwind -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Syne:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="css/styles.css"/>
+<link rel="stylesheet" href="css/about.css"/>
+<link rel="stylesheet" href="css/chat.css"/>
+</head>
+
+<body class="about-page">
+
+<!-- ── FULL-PAGE VIDEO BACKGROUND ─────────────────────────── -->
+<div id="video-bg">
+  <video id="hero-video" autoplay muted loop playsinline>
+    <source src="videos/hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-video-overlay"></div>
+</div>
+
+<!-- ── CURSOR ─────────────────────────────────────────────── -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ── NAVIGATION ────────────────────────────────────────── -->
+<div id="nav-overlay"></div>
+<header id="navbar">
+  <div class="inner" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+    <a href="index.html#hero" style="display:flex;align-items:center;gap:.65rem;text-decoration:none;">
+      <img class="nav-logo-mark" src="images/logo-mark.png" alt="Grace Yard Hospital logo" width="42" height="38"/>
+      <div class="nav-logo-text">Grace Yard<span> Hospital</span></div>
+    </a>
+
+    <nav style="display:flex;align-items:center;gap:2.25rem;" aria-label="Main navigation">
+      <a href="index.html#hero" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link active" aria-current="page">About</a>
+      <a href="index.html#services-section" class="nav-link">Services</a>
+      <a href="index.html#contact-section" class="nav-link">Contact</a>
+      <a href="https://hospital-system-gh.netlify.app" class="nav-link" target="_blank" rel="noopener">Staff Login</a>
+      <a href="index.html#contact-section" class="nav-book-btn"><span>Book Appointment</span></a>
+    </nav>
+
+    <button id="mobile-menu-btn" type="button" aria-label="Toggle mobile menu" aria-expanded="false">
+      <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ── ABOUT HERO ─────────────────────────────────────────── -->
+<section id="about-hero">
+  <div class="hero-vignette"></div>
+  <div class="hero-grid"></div>
+  <div class="section-bg-glow" style="width:620px;height:620px;top:-220px;right:-160px;background:radial-gradient(circle,rgba(0,230,200,1) 0%,transparent 70%);"></div>
+
+  <div class="inner about-hero-content">
+    <nav class="about-breadcrumb about-hero-animate" aria-label="Breadcrumb">
+      <a href="index.html#about-section">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Home
+      </a>
+      <span aria-hidden="true">/</span>
+      <span>About Us</span>
+    </nav>
+
+    <div class="about-hero-eyebrow about-hero-animate">
+      Grace Yard Hospital · Afienya-Mataheko, Greater Accra
+    </div>
+
+    <h1 class="about-hero-title about-hero-animate">
+      Healthcare<br/><span class="accent">Built for</span> Afienya.
+    </h1>
+
+    <p class="about-hero-sub about-hero-animate">
+      We bring together modern clinical standards, comprehensive on-site diagnostics, and a calm, welcoming atmosphere — so every family in Afienya-Mataheko can receive dependable care close to home.
+    </p>
+
+    <div class="about-hero-actions about-hero-animate">
+      <a href="index.html#contact-section" class="btn-primary-glow">Book Appointment</a>
+      <a href="#our-team" class="btn-ghost">Meet the Team</a>
+      <a href="#our-story" class="btn-ghost">Our Story</a>
+    </div>
+
+    <div class="about-stat-strip about-hero-animate">
+      <div class="about-stat-item">
+        <span class="about-stat-value">10+</span>
+        <span class="about-stat-label">Clinical Services</span>
+      </div>
+      <div class="about-stat-item">
+        <span class="about-stat-value">4.3 ★</span>
+        <span class="about-stat-label">Patient Rating</span>
+      </div>
+      <div class="about-stat-item">
+        <span class="about-stat-value">Mon–Sat</span>
+        <span class="about-stat-label">8 AM – 8 PM</span>
+      </div>
+      <div class="about-stat-item">
+        <span class="about-stat-value">24/7</span>
+        <span class="about-stat-label">After-Hours Line</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OUR STORY ──────────────────────────────────────────── -->
+<section id="our-story" class="section-wrap">
+  <div class="section-bg-glow" style="width:520px;height:520px;top:10%;left:-180px;background:radial-gradient(circle,rgba(0,188,212,1) 0%,transparent 70%);"></div>
+  <div class="inner">
+    <div class="story-grid">
+      <div class="story-body">
+        <span class="section-tag">Who We Are</span>
+        <h2 class="section-title">
+          Trusted Care,<br/><span class="title-accent">Close to Home</span>
+        </h2>
+        <p class="section-body" style="max-width:58ch;">
+          Grace Yard Hospital is a trusted healthcare facility located off the Tema-Akosombo Highway, at EMEFS Estate Police Station in Afienya-Mataheko, Greater Accra. We serve individuals and families across the community with attentive, patient-first care designed around real everyday health needs.
+        </p>
+        <p class="section-body" style="max-width:58ch;">
+          Rather than sending patients across town for tests, scans, and prescriptions, we built a clinic where essential care happens under one roof — pairing general and specialist consultations with an on-site laboratory, ultrasound and X-ray imaging, and an in-house pharmacy.
+        </p>
+        <p class="section-body" style="max-width:58ch;">
+          Our patients describe Grace Yard as a &ldquo;Very Serene Medical Environment.&rdquo; We believe healing begins with how a place makes you feel: respected, unhurried, and genuinely cared for from the moment you step through our doors.
+        </p>
+
+        <div class="story-highlights">
+          <div class="story-highlight">
+            <div class="story-highlight-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e6c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="story-highlight-text">
+              <strong>Easy to Reach</strong>
+              Off Tema-Akosombo Hwy, EMEFS Estate Police Station
+            </div>
+          </div>
+          <div class="story-highlight">
+            <div class="story-highlight-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e6c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+            </div>
+            <div class="story-highlight-text">
+              <strong>All Under One Roof</strong>
+              Clinic, imaging, laboratory, and in-house pharmacy
+            </div>
+          </div>
+          <div class="story-highlight">
+            <div class="story-highlight-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e6c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="story-highlight-text">
+              <strong>Extended Hours</strong>
+              Monday to Saturday, 8:00 AM – 8:00 PM
+            </div>
+          </div>
+          <div class="story-highlight">
+            <div class="story-highlight-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e6c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="story-highlight-text">
+              <strong>Always On Call</strong>
+              24/7 after-hours support line for urgent concerns
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="story-visual-card" aria-label="Grace Yard Hospital emblem and patient praise">
+        <div class="story-visual-wrap">
+          <div class="about-hex">
+            <div class="hex-ring hex-ring-1"></div>
+            <div class="hex-ring hex-ring-2"></div>
+            <div class="hex-ring hex-ring-3"></div>
+            <div class="hex-center">
+              <img class="hex-logo" src="images/logo-mark.png" alt="Grace Yard Hospital mark" width="96" height="87"/>
+            </div>
+          </div>
+        </div>
+        <div class="story-quote">
+          <blockquote>&ldquo;Very Serene Medical Environment&rdquo;</blockquote>
+          <cite>Patient Feedback · 4.3 / 5 Rating</cite>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ── MISSION, VISION & PROMISE ──────────────────────────── -->
+<section id="mission-vision" class="section-wrap">
+  <div class="inner">
+    <span class="section-tag">What Guides Us</span>
+    <h2 class="section-title">
+      Our Mission,<br/><span class="title-accent">Vision &amp; Promise</span>
+    </h2>
+    <p class="section-body">Every consultation, test, and follow-up visit at Grace Yard Hospital is shaped by three clear commitments.</p>
+
+    <div class="pillar-grid">
+      <article class="pillar-card">
+        <div class="card-num">01</div>
+        <div class="card-corner"></div>
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00e6c8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <h3 class="card-title">Our Mission</h3>
+        <p class="card-desc">To deliver safe, compassionate, and affordable healthcare to every family in Afienya-Mataheko — combining skilled clinical care, accurate diagnostics, and genuine human warmth.</p>
+        <div class="card-glow-line"></div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="card-num">02</div>
+        <div class="card-corner"></div>
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00e6c8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3 class="card-title">Our Vision</h3>
+        <p class="card-desc">To be the trusted community hospital of choice in Greater Accra — known for modern medical standards, calm healing spaces, and lifelong partnerships in family wellbeing.</p>
+        <div class="card-glow-line"></div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="card-num">03</div>
+        <div class="card-corner"></div>
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00e6c8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="card-title">Our Promise</h3>
+        <p class="card-desc">Clear communication, transparent pricing, and timely support — whether you walk in for a routine check-up, visit a specialist, or reach out to our after-hours line.</p>
+        <div class="card-glow-line"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── CORE VALUES ────────────────────────────────────────── -->
+<section id="core-values" class="section-wrap">
+  <div class="section-bg-glow" style="width:540px;height:540px;bottom:-120px;right:-140px;background:radial-gradient(circle,rgba(0,230,200,1) 0%,transparent 70%);"></div>
+  <div class="inner">
+    <span class="section-tag">Our Values</span>
+    <h2 class="section-title">
+      What We<br/><span class="title-accent">Stand For</span>
+    </h2>
+    <p class="section-body">The principles our medical team lives by during every patient interaction.</p>
+
+    <div class="values-grid">
+      <article class="service-card">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e6c8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3 class="card-title">Compassion First</h3>
+        <p class="card-desc">We listen carefully and treat every patient — from infants to seniors — with dignity, patience, and kindness.</p>
+        <div class="card-glow-line"></div>
+      </article>
+
+      <article class="service-card">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e6c8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3 class="card-title">Clinical Excellence</h3>
+        <p class="card-desc">Evidence-based care supported by experienced physicians, visiting specialists, and dependable on-site diagnostics.</p>
+        <div class="card-glow-line"></div>
+      </article>
+
+      <article class="service-card">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e6c8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="card-title">Honesty &amp; Trust</h3>
+        <p class="card-desc">Straightforward guidance and fair, transparent pricing with no hidden surprises for the families we serve.</p>
+        <div class="card-glow-line"></div>
+      </article>
+
+      <article class="service-card">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e6c8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3 class="card-title">Serene Healing</h3>
+        <p class="card-desc">Clean, calm, and well-organised spaces thoughtfully maintained to make every visit reassuring and comfortable.</p>
+        <div class="card-glow-line"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── OUR TEAM / STAFF ───────────────────────────────────── -->
+<section id="our-team" class="section-wrap">
+  <div class="section-bg-glow" style="width:520px;height:520px;top:12%;left:-160px;background:radial-gradient(circle,rgba(0,230,200,1) 0%,transparent 70%);"></div>
+  <div class="inner">
+    <div class="team-header">
+      <div>
+        <span class="section-tag">Meet Our Team</span>
+        <h2 class="section-title">
+          The People<br/><span class="title-accent">Behind Your Care</span>
+        </h2>
+        <p class="section-body">Dedicated physicians, visiting specialists, nurses, and support staff committed to serving every family in Afienya-Mataheko.</p>
+      </div>
+      <a href="index.html#contact-section" class="btn-ghost">Book With Our Team →</a>
+    </div>
+
+    <!--
+      To add real staff photos:
+      1. Place each portrait (4:5 ratio recommended, e.g. 600x750) in images/staff/
+      2. Replace src="images/staff/placeholder.svg" with the real file path (e.g. images/staff/dr-name.jpg)
+      3. Update the alt text, role badge, name, department, and optional bio (delete <p class="staff-bio"> if not needed)
+    -->
+    <div class="staff-grid">
+
+      <article class="staff-card">
+        <div class="staff-photo-wrap">
+          <img class="staff-photo" src="1.jpg" alt="Medical Director — portrait placeholder" width="600" height="750" loading="lazy"/>
+          <span class="staff-role">Leadership</span>
+        </div>
+        <div class="staff-info">
+          <h3 class="staff-name">Medical Director</h3>
+          <div class="staff-dept">General Medicine &amp; Clinical Lead</div>
+          <p class="staff-bio">Replace with a short 1–2 sentence bio highlighting experience, qualifications, and approach to patient care.</p>
+        </div>
+        <div class="card-glow-line"></div>
+      </article>
+
+      <article class="staff-card">
+        <div class="staff-photo-wrap">
+          <img class="staff-photo" src="images/staff/placeholder.svg" alt="Specialist Physician — portrait placeholder" width="600" height="750" loading="lazy"/>
+          <span class="staff-role">Specialist</span>
+        </div>
+        <div class="staff-info">
+          <h3 class="staff-name">Specialist Physician</h3>
+          <div class="staff-dept">Cardiology &amp; Urology</div>
+          <p class="staff-bio">Replace with a short bio covering specialist focus, clinic days, and patient care philosophy.</p>
+        </div>
+        <div class="card-glow-line"></div>
+      </article>
+
+      <article class="staff-card">
+        <div class="staff-photo-wrap">
+          <img class="staff-photo" src="images/staff/placeholder.svg" alt="Obstetrician and Gynaecologist — portrait placeholder" width="600" height="750" loading="lazy"/>
+          <span class="staff-role">Women's Health</span>
+        </div>
+        <div class="staff-info">
+          <h3 class="staff-name">OB/GYN Lead</h3>
+          <div class="staff-dept">Obstetrics &amp; Gynaecology</div>
+          <p class="staff-bio">Replace with a short bio covering antenatal, postnatal, and women's health services.</p>
+        </div>
+        <div class="card-glow-line"></div>
+      </article>
+
+      <article class="staff-card">
+        <div class="staff-photo-wrap">
+          <img class="staff-photo" src="images/staff/placeholder.svg" alt="Paediatrician — portrait placeholder" width="600" height="750" loading="lazy"/>
+          <span class="staff-role">Paediatrics</span>
+        </div>
+        <div class="staff-info">
+          <h3 class="staff-name">Paediatrician</h3>
+          <div class="staff-dept">Infant, Child &amp; Adolescent Care</div>
+          <p class="staff-bio">Replace with a short bio highlighting child wellness, immunisations, and family-centred care.</p>
+        </div>
+        <div class="card-glow-line"></div>
+      </article>
+
+      <article class="staff-card">
+        <div class="staff-photo-wrap">
+          <img class="staff-photo" src="images/staff/placeholder.svg" alt="Lead Pharmacist — portrait placeholder" width="600" height="750" loading="lazy"/>
+          <span class="staff-role">Pharmacy</span>
+        </div>
+        <div class="staff-info">
+          <h3 class="staff-name">Lead Pharmacist</h3>
+          <div class="staff-dept">In-House Pharmacy</div>
+          <p class="staff-bio">Replace with a short bio covering medication safety, counselling, and prescription support.</p>
+        </div>
+        <div class="card-glow-line"></div>
+      </article>
+
+      <article class="staff-card">
+        <div class="staff-photo-wrap">
+          <img class="staff-photo" src="images/staff/placeholder.svg" alt="Head of Nursing — portrait placeholder" width="600" height="750" loading="lazy"/>
+          <span class="staff-role">Nursing</span>
+        </div>
+        <div class="staff-info">
+          <h3 class="staff-name">Head of Nursing</h3>
+          <div class="staff-dept">Patient Care &amp; Ward Support</div>
+          <p class="staff-bio">Replace with a short bio highlighting clinical leadership and compassionate bedside care.</p>
+        </div>
+        <div class="card-glow-line"></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── DEPARTMENTS OVERVIEW ───────────────────────────────── -->
+<section id="departments-overview" class="section-wrap">
+  <div class="inner">
+    <span class="section-tag">Care Under One Roof</span>
+    <h2 class="section-title">
+      Departments &amp;<br/><span class="title-accent">Diagnostics</span>
+    </h2>
+    <p class="section-body">From routine family consultations to specialist clinics and on-site testing, everything is connected so your care stays seamless.</p>
+
+    <div class="dept-chips-wrap">
+      <div class="dept-group">
+        <div class="dept-group-title">Clinical &amp; Specialist Care</div>
+        <ul class="dept-list">
+          <li>General Clinic</li>
+          <li>Cardiology &amp; Urology</li>
+          <li>Obstetrics &amp; Gynaecology</li>
+          <li>Paediatrics</li>
+          <li>Pain Management</li>
+          <li>Physical Therapy</li>
+          <li>Dental Care</li>
+        </ul>
+      </div>
+
+      <div class="dept-group">
+        <div class="dept-group-title">Diagnostics &amp; Support</div>
+        <ul class="dept-list">
+          <li>On-Site Laboratory</li>
+          <li>Ultrasound Imaging</li>
+          <li>X-Ray Radiography</li>
+          <li>In-House Pharmacy</li>
+          <li>24/7 After-Hours Line</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;">
+      <a href="index.html#services-section" class="btn-ghost">View Full Service Details →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENVIRONMENT ────────────────────────────────────────── -->
+<section id="environment-section" class="section-wrap">
+  <div class="inner">
+    <div class="env-grid">
+      <div class="env-frame">
+        <div class="env-frame-inner">
+          <img
+            src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1400&amp;q=80"
+            alt="Modern hospital interior — Grace Yard Hospital"
+            loading="lazy"
+          />
+          <div class="env-frame-badge">Afienya-Mataheko · Greater Accra</div>
+        </div>
+      </div>
+
+      <div>
+        <span class="section-tag">Our Environment</span>
+        <h2 class="section-title">
+          Designed for<br/><span class="title-accent">Calm &amp; Clarity</span>
+        </h2>
+        <p class="section-body">
+          A clinic visit shouldn&rsquo;t feel stressful. We focus on thoughtful spaces and smooth workflows that save you time and put you at ease.
+        </p>
+
+        <ul class="env-points">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Skip the extra trip:</strong> get examined, tested, scanned, and leave with your medication in a single visit.</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Family-friendly care:</strong> dedicated support for expectant mothers, infants, children, adults, and older patients.</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Visiting specialists:</strong> focused cardiology and urology consultations without having to travel far from Afienya.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CALL TO ACTION ─────────────────────────────────────── -->
+<section id="about-cta" class="section-wrap">
+  <div class="inner">
+    <div class="about-cta-panel">
+      <div class="about-cta-copy">
+        <span class="section-tag">Visit Grace Yard</span>
+        <h2 class="about-cta-title">Ready to Book<br/><span>Your Visit?</span></h2>
+        <p class="about-cta-meta">
+          Monday – Saturday: 8:00 AM – 8:00 PM &middot; Sunday: call ahead<br/>
+          Call <a href="tel:+233200000000">020-000-0000</a> / <a href="tel:+233550000000">055-000-0000</a> &middot; After-Hours Emergency: <a href="tel:+233240000000">024-000-0000</a><br/>
+          Off Tema-Akosombo Highway, EMEFS Estate Police Station, Afienya-Mataheko
+        </p>
+      </div>
+
+      <div class="about-cta-buttons">
+        <a href="index.html#contact-section" class="btn-primary-glow">Book Appointment</a>
+        <a href="https://maps.google.com/?q=EMEFS+Estate+Police+Station,+Tema-Akosombo+Highway,+Afienya-Mataheko,+Ghana" target="_blank" rel="noopener noreferrer" class="btn-ghost">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+
+    <!-- Brand column -->
+    <div>
+      <img class="footer-logo" src="images/logo-mark.png" alt="Grace Yard Hospital logo" width="62" height="56"/>
+      <div class="footer-brand-name">Grace Yard<span> Hospital</span></div>
+      <p class="footer-brand-tagline">Your health. Our purpose.<br/>Compassionate care, right here in Afienya.</p>
+      <div class="footer-brand-contacts">
+        <a href="tel:+233200000000" class="fbc-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 010 4.18 2 2 0 012 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.69 6.69l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          020-000-0000
+        </a>
+        <a href="tel:+233550000000" class="fbc-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 010 4.18 2 2 0 012 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.69 6.69l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          055-000-0000
+        </a>
+        <a href="mailto:info@graceyardhospital.com" class="fbc-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          info@graceyardhospital.com
+        </a>
+        <span class="fbc-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Off Tema-Akosombo Highway, Afienya-Mataheko
+        </span>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <nav class="footer-col-links" aria-label="Footer quick links">
+        <a href="index.html#hero">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html#scroll-showcase">Our Clinic</a>
+        <a href="index.html#services-section">Services</a>
+        <a href="index.html#why-section">Why Choose Us</a>
+        <a href="index.html#contact-section">Contact</a>
+        <a href="index.html#contact-section">Book Appointment</a>
+      </nav>
+    </div>
+
+    <!-- Services -->
+    <div>
+      <div class="footer-col-title">Our Services</div>
+      <nav class="footer-col-links" aria-label="Footer services">
+        <a href="index.html#services-section">General Clinic</a>
+        <a href="index.html#services-section">Specialist Clinic</a>
+        <a href="index.html#services-section">Obstetrics &amp; Gynaecology</a>
+        <a href="index.html#services-section">Pain Management</a>
+        <a href="index.html#services-section">Physical Therapy</a>
+        <a href="index.html#services-section">Pharmacy</a>
+        <a href="index.html#services-section">Laboratory</a>
+        <a href="index.html#services-section">Paediatrics</a>
+        <a href="index.html#services-section">Ultrasound &amp; X-Ray Imaging</a>
+        <a href="index.html#services-section">Dental Care</a>
+      </nav>
+    </div>
+
+    <!-- Hours & Emergency -->
+    <div>
+      <div class="footer-col-title">Opening Hours</div>
+      <div class="footer-col-links" style="gap:.5rem;margin-bottom:1.75rem;">
+        <span style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.65rem;color:rgba(255,255,255,.44);">
+          <span>Monday</span><span style="color:rgba(255,255,255,.28);">8 AM – 8 PM</span>
+        </span>
+        <span style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.65rem;color:rgba(255,255,255,.44);">
+          <span>Tuesday</span><span style="color:rgba(255,255,255,.28);">8 AM – 8 PM</span>
+        </span>
+        <span style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.65rem;color:rgba(255,255,255,.44);">
+          <span>Wednesday</span><span style="color:rgba(255,255,255,.28);">8 AM – 8 PM</span>
+        </span>
+        <span style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.65rem;color:rgba(255,255,255,.44);">
+          <span>Thursday</span><span style="color:rgba(255,255,255,.28);">8 AM – 8 PM</span>
+        </span>
+        <span style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.65rem;color:rgba(255,255,255,.44);">
+          <span>Friday</span><span style="color:rgba(255,255,255,.28);">8 AM – 8 PM</span>
+        </span>
+        <span style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.65rem;color:rgba(255,255,255,.44);">
+          <span>Saturday</span><span style="color:rgba(255,255,255,.28);">8 AM – 8 PM</span>
+        </span>
+        <span style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.65rem;color:rgba(255,255,255,.28);">
+          <span>Sunday</span><span>Call ahead</span>
+        </span>
+      </div>
+      <div class="footer-col-title" style="color:rgba(255,140,0,.7);border-color:rgba(255,140,0,.12);">Emergency Line</div>
+      <a href="tel:+233240000000" class="fbc-item" style="color:rgba(255,160,0,.7);font-size:.72rem;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        024-000-0000
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <p class="footer-bottom-copy">© <span id="fyear"></span> Grace Yard Hospital, Afienya, Ghana. All rights reserved.</p>
+    <div class="footer-bottom-badge">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Trusted Healthcare · Greater Accra
+    </div>
+  </div>
+</footer>
+
+<!-- ── CHAT WIDGET ────────────────────────────────────────── -->
+<div id="gy-chat" data-open="false" data-seen="false">
+  <div id="gy-chat-panel" role="dialog" aria-label="Grace Yard Hospital assistant" aria-modal="false">
+    <header>
+      <span class="gy-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </span>
+      <span id="gy-chat-title"><b>Grace Yard Assistant</b><span>Typically replies instantly</span></span>
+      <button id="gy-chat-close" type="button" aria-label="Close chat">&times;</button>
+    </header>
+    <div id="gy-chat-log" aria-live="polite"></div>
+    <div id="gy-chat-quick"></div>
+    <form id="gy-chat-form" autocomplete="off">
+      <input id="gy-chat-input" type="text" aria-label="Type your message" placeholder="Type a message…"/>
+      <button id="gy-chat-send" type="submit" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </div>
+  <div id="gy-chat-nudge">
+    <button id="gy-chat-nudge-open" type="button" aria-controls="gy-chat-panel">
+      <b>Need any help? 👋</b>
+      <span>Ask about our hours, services or booking an appointment.</span>
+    </button>
+    <button id="gy-chat-nudge-x" type="button" aria-label="Dismiss">&times;</button>
+  </div>
+  <button id="gy-chat-launcher" type="button" aria-label="Open chat" aria-expanded="false" aria-controls="gy-chat-panel">
+    <span id="gy-chat-dot"></span>
+    <svg class="gy-ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+    <svg class="gy-ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+</div>
+
+<!-- ── SCRIPTS ────────────────────────────────────────────── -->
+<script src="js/about.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

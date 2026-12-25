@@ -153,13 +153,14 @@ function gyRenderQuick(items){
 function gyGoScroll(sel){
   const t=document.querySelector(sel);
   gySetOpen(false);
-  if(t) t.scrollIntoView({behavior:'smooth'});
+  if(t){ t.scrollIntoView({behavior:'smooth'}); }
+  else if(sel&&sel.startsWith('#')){ window.location.href='index.html'+sel; }
 }
 
 function gyGoBooking(service){
   const wrap=document.getElementById('booking-form-wrap');
   gySetOpen(false);
-  if(!wrap) return;
+  if(!wrap){ window.location.href='index.html#contact-section'; return; }
   wrap.scrollIntoView({behavior:'smooth'});
   if(service){
     const sel=document.getElementById('f-service');
