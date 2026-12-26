@@ -15,7 +15,7 @@ const gyInput=document.getElementById('gy-chat-input');
 const gyLauncher=document.getElementById('gy-chat-launcher');
 const gyClose=document.getElementById('gy-chat-close');
 const gyRM=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-const gyWA='https://wa.me/'+GY_CHAT.whatsapp+'?text='+encodeURIComponent('Hello Grace Yard Hospital, I have a question.');
+const gyWA='https://wa.me/'+GY_CHAT.whatsapp+'?text='+encodeURIComponent('Hello Graceyard Hospital, I have a question.');
 
 const gyActCall={label:'Call us',kind:'link',href:'tel:'+GY_CHAT.phone};
 const gyActWA={label:'WhatsApp',kind:'link',href:gyWA};
@@ -28,7 +28,7 @@ const gyIntents=[
      actions:[{label:'Call '+GY_CHAT.emergencyDisplay,kind:'link',href:'tel:'+GY_CHAT.emergencyPhone}]})},
 
   {rx:/\bhow (are|r) (you|u|things|you doing|you today)\b|how's it going|hows it going|how do you do/,
-   reply:()=>({text:"I'm doing well, thanks for asking! I'm here to help you with anything about Grace Yard Hospital. What can I do for you?"})},
+   reply:()=>({text:"I'm doing well, thanks for asking! I'm here to help you with anything about Graceyard Hospital. What can I do for you?"})},
 
   {keys:['price','prices','cost','fee','fees','how much','charge','insurance','nhis'],
    reply:()=>({text:'Fees vary by service, so the team gives you exact pricing based on what you need. Please call or message us on WhatsApp for current rates.',
@@ -45,7 +45,7 @@ const gyIntents=[
    reply:()=>({text:'Opening hours:\n• Monday – Saturday: 8:00 AM – 8:00 PM\n• Sunday: closed — call ahead for urgent needs\n• After-hours line: available after 8 PM daily'})},
 
   {keys:['where','location','located','address','directions','direction','map','find you','how do i get','get there','area'],
-   reply:()=>({text:'Grace Yard Hospital is off the Tema-Akosombo Highway, at EMEFS Estate Police Station, Afienya-Mataheko, Greater Accra.',
+   reply:()=>({text:'Graceyard Hospital is off the Tema-Akosombo Highway, at EMEFS Estate Police Station, Afienya-Mataheko, Greater Accra.',
      actions:[{label:'Get directions',kind:'link',href:GY_CHAT.mapsUrl}]})},
 
   {keys:['service','services','clinic','treat','specialist','dental','dentist','lab','laboratory','pharmacy','scan','x-ray','xray','ultrasound','imaging','paediatric','pediatric','children','physio','physical therapy','gynae','gynaecology','obstetric','pregnan','antenatal','pain management'],
@@ -66,7 +66,7 @@ const gyIntents=[
    reply:()=>({text:"You're welcome! Anything else I can help with?"})},
 
   {rx:/\b(bye|goodbye|good bye|see ya|see you later|farewell|catch you later)\b|^take care/,
-   reply:()=>({text:'Thanks for stopping by. Take care, and we hope to see you at Grace Yard Hospital soon!'})}
+   reply:()=>({text:'Thanks for stopping by. Take care, and we hope to see you at Graceyard Hospital soon!'})}
 ];
 
 const gyDefaultQuick=[
@@ -208,7 +208,7 @@ function gySetOpen(open){
     gyWrap.dataset.seen='true';
     if(!gyGreeted){
       gyGreeted=true;
-      gyAppend('bot','Hi, welcome to Grace Yard Hospital. I can help with opening hours, directions, our services, or booking an appointment.');
+      gyAppend('bot','Hi, welcome to Graceyard Hospital. I can help with opening hours, directions, our services, or booking an appointment.');
       gyRenderQuick();
     }
     setTimeout(()=>gyInput.focus(),gyRM?0:300);
