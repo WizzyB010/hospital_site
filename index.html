@@ -267,17 +267,17 @@
           </div>
         </div>
 
-        <p class="facility-hint">
+        <!-- <p class="facility-hint">
           <span class="facility-hint-dot" aria-hidden="true"></span>
           Video plays automatically when scrolled into view
-        </p>
+        </p> -->
       </div>
 
       <div class="scroll-perspective-wrap facility-media-col" id="scroll-perspective-wrap">
         <!-- Full 9:16 Video Player -->
-        <div class="facility-player-wrap" id="facility-player-wrap" data-state="paused" data-minimized="false" data-muted="true" data-missing="false">
+        <div class="facility-player-wrap" id="facility-player-wrap" data-state="paused" data-controls="hidden" data-fullscreen="false" data-minimized="false" data-muted="true" data-missing="false">
           <div class="scroll-card facility-card" id="scroll-card">
-            <div class="facility-frame">
+            <div class="facility-frame" id="facility-frame">
               <video
                 id="facility-video"
                 class="facility-video"
@@ -331,8 +331,13 @@
                   <svg class="ic-vol-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
                 </button>
 
+                <button type="button" class="fc-btn" id="facility-fs-btn" aria-label="Enter fullscreen" title="Fullscreen">
+                  <svg class="ic-fs-enter" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <svg class="ic-fs-exit" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+
                 <button type="button" class="fc-btn" id="facility-min-btn-bar" aria-label="Minimize video" title="Minimize">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </button>
               </div>
             </div>

@@ -367,31 +367,129 @@ gsap.from('#scroll-title-wrap > *',{
 /* ── FACILITY TOUR VIDEO (9:16 AUTOPLAY + MENU + MINIMIZE) ─ */
 (function initFacilityVideo(){
   const wrap=document.getElementById('facility-player-wrap');
+  const frame=document.getElementById('facility-frame');
   const video=document.getElementById('facility-video');
   const srcEl=document.getElementById('facility-video-src');
   const playBtn=document.getElementById('facility-play-btn');
   const tapArea=document.getElementById('facility-tap-area');
   const muteBtn=document.getElementById('facility-mute-btn');
+  const fsBtn=document.getElementById('facility-fs-btn');
   const minBtn=document.getElementById('facility-min-btn');
   const minBtnBar=document.getElementById('facility-min-btn-bar');
   const restoreBtn=document.getElementById('facility-restore-btn');
   const progress=document.getElementById('facility-progress');
   const progressFill=document.getElementById('facility-progress-fill');
-  if(!wrap||!video) return;
+  const controls=frame?frame.querySelector('.facility-controls'):null;
+  if(!wrap||!frame||!video) return;
 
   let userPaused=false;
   let isMinimized=false;
   let isMissing=false;
   let inView=false;
+  let hideTimer=null;
+  let lastPointerType='mouse';
+
+  const supportsHover=()=>window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const clearHideTimer=()=>{
+    if(hideTimer){ clearTimeout(hideTimer); hideTimer=null; }
+  };
+
+  const hideControls=()=>{
+    clearHideTimer();
+    wrap.dataset.controls='hidden';
+  };
+
+  const showControlsTemp=(delay=3500)=>{
+    wrap.dataset.controls='visible';
+    clearHideTimer();
+    if(!video.paused){
+      hideTimer=setTimeout(()=>{
+        wrap.dataset.controls='hidden';
+      },delay);
+    }
+  };
 
   const setPlayUI=(playing)=>{
     wrap.dataset.state=playing?'playing':'paused';
     if(playBtn) playBtn.setAttribute('aria-label',playing?'Pause video':'Play video');
+    if(!playing){
+      clearHideTimer();
+      wrap.dataset.controls='hidden';
+    }
   };
 
   const setMuteUI=()=>{
     wrap.dataset.muted=video.muted?'true':'false';
     if(muteBtn) muteBtn.setAttribute('aria-label',video.muted?'Unmute video':'Mute video');
+  };
+
+  const getFullscreenEl=()=>
+    document.fullscreenElement||
+    document.webkitFullscreenElement||
+    document.mozFullScreenElement||
+    document.msFullscreenElement||null;
+
+  const setFullscreenUI=(active)=>{
+    wrap.dataset.fullscreen=active?'true':'false';
+    if(fsBtn) fsBtn.setAttribute('aria-label',active?'Exit fullscreen':'Enter fullscreen');
+  };
+
+  const exitFullscreen=()=>{
+    const fn=document.exitFullscreen||
+      document.webkitExitFullscreen||
+      document.mozCancelFullScreen||
+      document.msExitFullscreen;
+    if(fn&&getFullscreenEl()){
+      try{
+        const res=fn.call(document);
+        if(res&&typeof res.catch==='function') res.catch(()=>{});
+      }catch(_e){}
+    }
+    if(video.webkitDisplayingFullscreen&&typeof video.webkitExitFullscreen==='function'){
+      try{ video.webkitExitFullscreen(); }catch(_e){}
+    }
+  };
+
+  const enterFullscreen=()=>{
+    if(isMissing||isMinimized) return;
+    const reqFrame=frame.requestFullscreen||
+      frame.webkitRequestFullscreen||
+      frame.mozRequestFullScreen||
+      frame.msRequestFullscreen;
+
+    if(reqFrame){
+      try{
+        const res=reqFrame.call(frame);
+        if(res&&typeof res.catch==='function'){
+          res.catch(()=>{
+            if(typeof video.webkitEnterFullscreen==='function'){
+              try{ video.webkitEnterFullscreen(); }catch(_e){}
+            }
+          });
+        }
+        return;
+      }catch(_e){}
+    }
+
+    /* iPhone / iOS Safari native fullscreen fallback */
+    if(typeof video.webkitEnterFullscreen==='function'){
+      try{ video.webkitEnterFullscreen(); return; }catch(_e){}
+    }
+    if(typeof video.requestFullscreen==='function'){
+      try{
+        const res=video.requestFullscreen();
+        if(res&&typeof res.catch==='function') res.catch(()=>{});
+      }catch(_e){}
+    }
+  };
+
+  const toggleFullscreen=()=>{
+    if(getFullscreenEl()||video.webkitDisplayingFullscreen){
+      exitFullscreen();
+    }else{
+      enterFullscreen();
+    }
   };
 
   const safePlay=()=>{
@@ -417,7 +515,14 @@ gsap.from('#scroll-title-wrap > *',{
     if(inView&&!userPaused&&!isMinimized) safePlay();
   });
 
-  video.addEventListener('play',()=>setPlayUI(true));
+  video.addEventListener('play',()=>{
+    setPlayUI(true);
+    if(wrap.dataset.controls==='visible'&&!supportsHover()){
+      showControlsTemp();
+    }else if(!supportsHover()){
+      hideControls();
+    }
+  });
   video.addEventListener('pause',()=>setPlayUI(false));
   video.addEventListener('timeupdate',()=>{
     if(!progressFill||!progress||!video.duration) return;
@@ -426,10 +531,18 @@ gsap.from('#scroll-title-wrap > *',{
     progress.setAttribute('aria-valuenow',String(Math.round(pct)));
   });
 
+  /* Fullscreen change listeners (all browsers + iOS native) */
+  ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(ev=>{
+    document.addEventListener(ev,()=>setFullscreenUI(Boolean(getFullscreenEl())));
+  });
+  video.addEventListener('webkitbeginfullscreen',()=>setFullscreenUI(true));
+  video.addEventListener('webkitendfullscreen',()=>setFullscreenUI(false));
+
   const togglePlay=()=>{
     if(isMissing||isMinimized) return;
     if(video.paused){
       userPaused=false;
+      hideControls();
       safePlay();
     }else{
       userPaused=true;
@@ -438,7 +551,9 @@ gsap.from('#scroll-title-wrap > *',{
   };
 
   const minimize=()=>{
+    if(getFullscreenEl()||video.webkitDisplayingFullscreen) exitFullscreen();
     isMinimized=true;
+    hideControls();
     video.pause();
     wrap.dataset.minimized='true';
     if(restoreBtn) restoreBtn.focus();
@@ -447,16 +562,50 @@ gsap.from('#scroll-title-wrap > *',{
   const restore=()=>{
     isMinimized=false;
     userPaused=false;
+    hideControls();
     wrap.dataset.minimized='false';
     safePlay();
-    if(playBtn) playBtn.focus();
   };
 
+  /* Track pointer type so mouse hover vs touch tap behave naturally */
+  if(tapArea){
+    tapArea.addEventListener('pointerdown',e=>{ lastPointerType=e.pointerType||'mouse'; });
+    tapArea.addEventListener('click',()=>{
+      if(isMissing||isMinimized) return;
+      const isTouch=lastPointerType!=='mouse'||!supportsHover();
+      if(isTouch&&!video.paused&&wrap.dataset.controls!=='visible'){
+        /* First tap on touch reveals the menu instead of pausing */
+        showControlsTemp();
+        return;
+      }
+      togglePlay();
+    });
+  }
+
+  /* Hide controls after tapping outside on touch devices */
+  document.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&supportsHover()) return;
+    if(wrap.dataset.controls==='visible'&&!frame.contains(e.target)){
+      hideControls();
+    }
+  });
+
+  /* Keep controls alive while interacting with buttons/scrub bar on touch */
+  if(controls){
+    controls.addEventListener('pointerdown',()=>{
+      if(!video.paused&&!supportsHover()) showControlsTemp();
+    });
+  }
+
   if(playBtn) playBtn.addEventListener('click',togglePlay);
-  if(tapArea) tapArea.addEventListener('click',togglePlay);
   if(muteBtn) muteBtn.addEventListener('click',()=>{
     video.muted=!video.muted;
     setMuteUI();
+    if(!video.paused&&!supportsHover()) showControlsTemp();
+  });
+  if(fsBtn) fsBtn.addEventListener('click',()=>{
+    toggleFullscreen();
+    if(!video.paused&&!supportsHover()) showControlsTemp();
   });
   if(minBtn) minBtn.addEventListener('click',minimize);
   if(minBtnBar) minBtnBar.addEventListener('click',minimize);
@@ -470,6 +619,7 @@ gsap.from('#scroll-title-wrap > *',{
     progress.addEventListener('click',e=>{
       const r=progress.getBoundingClientRect();
       seek((e.clientX-r.left)/r.width);
+      if(!video.paused&&!supportsHover()) showControlsTemp();
     });
     progress.addEventListener('keydown',e=>{
       if(e.key==='ArrowRight'){ e.preventDefault(); seek(((video.currentTime||0)+5)/(video.duration||1)); }
@@ -484,7 +634,7 @@ gsap.from('#scroll-title-wrap > *',{
         inView=entry.isIntersecting;
         if(inView){
           if(!userPaused&&!isMinimized&&!isMissing) safePlay();
-        }else if(!video.paused){
+        }else if(!video.paused&&!getFullscreenEl()&&!video.webkitDisplayingFullscreen){
           video.pause();
         }
       });
@@ -493,6 +643,7 @@ gsap.from('#scroll-title-wrap > *',{
   }
 
   setMuteUI();
+  setFullscreenUI(false);
 })();
 
 /* Hours band */

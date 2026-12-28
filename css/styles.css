@@ -770,14 +770,17 @@ body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:rgba(0,2
   align-items:center;
   justify-content:space-between;
   gap:.5rem;
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity .38s ease,transform .38s ease;
   pointer-events:none;
 }
 .facility-badge{
   position:static;
-  pointer-events:auto;
+  pointer-events:inherit;
 }
 .facility-min-btn{
-  pointer-events:auto;
+  pointer-events:inherit;
   width:34px;height:34px;
   border-radius:50%;
   border:1px solid rgba(255,255,255,.2);
@@ -828,20 +831,61 @@ body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:rgba(0,2
   z-index:4;
   display:flex;
   align-items:center;
-  gap:.5rem;
-  padding:.48rem .6rem;
-  background:rgba(5,8,15,.76);
+  gap:.45rem;
+  padding:.45rem .55rem;
+  background:rgba(5,8,15,.78);
   backdrop-filter:blur(16px);
-  border:1px solid rgba(0,230,200,.24);
+  border:1px solid rgba(0,230,200,.26);
   border-radius:999px;
   box-shadow:0 10px 30px rgba(0,0,0,.45);
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity .38s ease,transform .38s ease;
+  pointer-events:auto;
+}
+/* While paused or missing, always keep topbar interactive */
+.facility-player-wrap[data-state="paused"] .facility-topbar,
+.facility-player-wrap[data-missing="true"] .facility-topbar{
+  pointer-events:auto;
+}
+/* Fade controls out when playing (until hovered, focused, or tapped on touch) */
+.facility-player-wrap[data-state="playing"]:not([data-missing="true"]):not([data-controls="visible"]) .facility-topbar{
+  opacity:0;
+  transform:translateY(-6px);
+  pointer-events:none;
+}
+.facility-player-wrap[data-state="playing"]:not([data-missing="true"]):not([data-controls="visible"]) .facility-controls{
+  opacity:0;
+  transform:translateY(8px);
+  pointer-events:none;
+}
+/* Desktop hover & keyboard focus reveal */
+@media(hover:hover) and (pointer:fine){
+  .facility-player-wrap[data-state="playing"] .facility-frame:hover .facility-topbar,
+  .facility-player-wrap[data-state="playing"] .facility-frame:hover .facility-controls{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+  }
+}
+.facility-player-wrap[data-state="playing"] .facility-frame:has(:focus-visible) .facility-topbar,
+.facility-player-wrap[data-state="playing"] .facility-frame:has(:focus-visible) .facility-controls{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.facility-player-wrap[data-state="playing"][data-controls="visible"] .facility-frame .facility-topbar,
+.facility-player-wrap[data-state="playing"][data-controls="visible"] .facility-frame .facility-controls{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
 }
 .fc-btn{
   width:32px;height:32px;
   flex-shrink:0;
   border-radius:50%;
-  border:1px solid rgba(255,255,255,.12);
-  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05);
   color:var(--white);
   display:flex;align-items:center;justify-content:center;
   cursor:pointer;
@@ -850,12 +894,88 @@ body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:rgba(0,2
 .fc-btn:hover{
   border-color:var(--teal);
   color:var(--teal);
-  background:rgba(0,230,200,.12);
+  background:rgba(0,230,200,.14);
 }
 .facility-player-wrap[data-state="playing"] .ic-play{display:none;}
 .facility-player-wrap[data-state="paused"] .ic-pause{display:none;}
 .facility-player-wrap[data-muted="true"] .ic-vol-on{display:none;}
 .facility-player-wrap[data-muted="false"] .ic-vol-off{display:none;}
+.facility-player-wrap[data-fullscreen="true"] .ic-fs-enter{display:none;}
+.facility-player-wrap[data-fullscreen="false"] .ic-fs-exit{display:none;}
+.facility-player-wrap[data-fullscreen="true"] .facility-min-btn,
+.facility-player-wrap[data-fullscreen="true"] #facility-min-btn-bar{
+  display:none;
+}
+/* Fullscreen container styles (PC, Android, iPad/tablet) */
+.facility-frame:fullscreen,
+.facility-frame:-webkit-full-screen,
+.facility-frame:-moz-full-screen,
+.facility-frame:-ms-fullscreen{
+  width:100vw;
+  height:100vh;
+  border-radius:0;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.facility-frame:fullscreen .facility-video,
+.facility-frame:-webkit-full-screen .facility-video,
+.facility-frame:-moz-full-screen .facility-video,
+.facility-frame:-ms-fullscreen .facility-video{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.facility-frame:fullscreen .facility-topbar,
+.facility-frame:-webkit-full-screen .facility-topbar{
+  top:max(1rem,env(safe-area-inset-top));
+  left:max(1rem,env(safe-area-inset-left));
+  right:max(1rem,env(safe-area-inset-right));
+}
+.facility-frame:fullscreen .facility-controls,
+.facility-frame:-webkit-full-screen .facility-controls{
+  left:50%;
+  right:auto;
+  bottom:max(1.25rem,env(safe-area-inset-bottom));
+  width:min(460px,calc(100vw - 1.5rem));
+  transform:translateX(-50%) translateY(0);
+}
+.facility-player-wrap[data-state="playing"]:not([data-missing="true"]):not([data-controls="visible"]) .facility-frame:fullscreen .facility-controls,
+.facility-player-wrap[data-state="playing"]:not([data-missing="true"]):not([data-controls="visible"]) .facility-frame:-webkit-full-screen .facility-controls{
+  transform:translateX(-50%) translateY(8px);
+}
+@media(hover:hover) and (pointer:fine){
+  .facility-player-wrap[data-state="playing"] .facility-frame:fullscreen:hover .facility-controls,
+  .facility-player-wrap[data-state="playing"] .facility-frame:-webkit-full-screen:hover .facility-controls{
+    transform:translateX(-50%) translateY(0);
+  }
+}
+.facility-player-wrap[data-state="playing"] .facility-frame:fullscreen:has(:focus-visible) .facility-controls,
+.facility-player-wrap[data-state="playing"] .facility-frame:-webkit-full-screen:has(:focus-visible) .facility-controls{
+  transform:translateX(-50%) translateY(0);
+}
+.facility-player-wrap[data-state="playing"][data-controls="visible"] .facility-frame:fullscreen .facility-controls,
+.facility-player-wrap[data-state="playing"][data-controls="visible"] .facility-frame:-webkit-full-screen .facility-controls{
+  transform:translateX(-50%) translateY(0);
+}
+/* Keep mobile video control buttons compact inside the 9:16 frame */
+@media(max-width:767px){
+  .facility-frame .fc-btn,
+  .facility-frame .facility-min-btn{
+    width:32px;
+    height:32px;
+    min-width:32px;
+    min-height:32px;
+  }
+  .facility-controls{
+    left:.55rem;
+    right:.55rem;
+    bottom:.55rem;
+    gap:.35rem;
+    padding:.38rem .48rem;
+  }
+}
 .facility-progress{
   flex:1;
   height:5px;
