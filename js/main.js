@@ -696,62 +696,80 @@ function checkField(id,errId,test){
 
 /* Requests go to the hospital system's "Website Requests" inbox. The API only
    accepts them from origins listed in its PUBLIC_SITE_ORIGINS env var. */
-const BOOKING_API='https://hospital-system-api-nbjw.onrender.com/api/public/appointment-requests';
+const BOOKING_API = 'https://script.google.com/macros/s/AKfycbz1glmCIz6jVbkPcHW5YFX2EWGBsDctNas-UfahHNjP1bFZSX9_qmVnXeaZ4Jm6bOu9/exec';
 
-form.addEventListener('submit',async e=>{
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const v=[
-    checkField('f-fname','err-fname',v=>v.trim().length>0),
-    checkField('f-lname','err-lname',v=>v.trim().length>0),
-    checkField('f-phone','err-phone',v=>/^[\d\s\+\-\(\)]{7,}$/.test(v.trim())),
-    checkField('f-service','err-service',v=>v!==''),
-    checkField('f-date','err-date',v=>v!==''),
+  const v = [
+    checkField('f-fname', 'err-fname', (s) => s.trim().length > 0),
+    checkField('f-lname', 'err-lname', (s) => s.trim().length > 0),
+    checkField('f-phone', 'err-phone', (s) => /^[\d\s\+\-\(\)]{7,}$/.test(s.trim())),
+    checkField('f-service', 'err-service', (s) => s !== ''),
+    checkField('f-date', 'err-date', (s) => s !== ''),
   ];
-  if(v.every(Boolean)){
-    const btn=form.querySelector('.form-submit');
-    const btnLabel=btn.querySelector('span');
-    const btnText=btnLabel.textContent;
-    const val=id=>document.getElementById(id).value.trim();
-    btn.disabled=true;
-    btnLabel.textContent='Sending…';
-    try{
-      const res=await fetch(BOOKING_API,{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          firstName:val('f-fname'), lastName:val('f-lname'), phone:val('f-phone'),
-          department:val('f-service'), preferredDate:val('f-date'),
-          preferredTime:val('f-time')||undefined, message:val('f-notes')||undefined,
-          website:val('f-website')
-        })
-      });
-      if(!res.ok) throw new Error(String(res.status));
-      form.style.display='none';
-      formSuccess.classList.add('show');
-    }catch(err){
-      alert('Sorry, we could not send your request. Please call us on 020-000-0000.');
-      btn.disabled=false;
-      btnLabel.textContent=btnText;
+  if (!v.every(Boolean)) return;
+
+  const btn = form.querySelector('.form-submit');
+  const btnLabel = btn.querySelector('span');
+  const btnText = btnLabel ? btnLabel.textContent : '';
+  const val = (id) => (document.getElementById(id)?.value || '').trim();
+
+  btn.disabled = true;
+  if (btnLabel) btnLabel.textContent = 'Sending…';
+
+  try {
+    const res = await fetch(BOOKING_API, {
+      method: 'POST',
+      // text/plain skips the CORS OPTIONS preflight that Apps Script rejects
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        firstName: val('f-fname'),
+        lastName: val('f-lname'),
+        phone: val('f-phone'),
+        department: val('f-service'),
+        preferredDate: val('f-date'),
+        preferredTime: val('f-time') || undefined,
+        message: val('f-notes') || undefined,
+        website: val('f-website'),
+      }),
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || `HTTP ${res.status}`);
     }
+
+    form.style.display = 'none';
+    formSuccess.classList.add('show');
+  } catch (err) {
+    console.error('Booking error:', err);
+    // Replace 053-089-2489 with Graceyard Hospital's real phone number
+    alert('Sorry, we could not send your request. Please call us on 053-089-2489.');
+    btn.disabled = false;
+    if (btnLabel) btnLabel.textContent = btnText;
   }
 });
 
-['f-fname','f-lname','f-phone','f-service','f-date'].forEach(id=>{
-  const el=document.getElementById(id);
-  const ev=el.tagName==='SELECT'?'change':'input';
-  el.addEventListener(ev,()=>{
+['f-fname', 'f-lname', 'f-phone', 'f-service', 'f-date'].forEach((id) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+  el.addEventListener(ev, () => {
     el.classList.remove('err');
-    const errId='err-'+id.replace('f-','');
-    const e=document.getElementById(errId);
-    if(e) e.classList.remove('show');
+    const errEl = document.getElementById('err-' + id.replace('f-', ''));
+    if (errEl) errEl.classList.remove('show');
   });
 });
 
 /* ── SMOOTH ANCHOR SCROLL ────────────────────────────────── */
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const target=document.querySelector(a.getAttribute('href'));
-    if(target){ e.preventDefault(); target.scrollIntoView({ behavior:'smooth' }); }
+document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    const href = a.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
   });
 });
-

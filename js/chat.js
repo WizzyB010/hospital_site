@@ -1,7 +1,7 @@
 /* ── CHAT WIDGET ─────────────────────────────────────────── */
 /* Placeholder contact details — replace with the real ones in one place. */
 const GY_CHAT={
-  phone:'+233200000000',        phoneDisplay:'020-000-0000',
+  phone:'+233200000000',        phoneDisplay:'053-089-2489',
   emergencyPhone:'+233240000000', emergencyDisplay:'024-000-0000',
   whatsapp:'233200000000',       // digits only, no "+"
   mapsUrl:'https://maps.google.com/?q=EMEFS+Estate+Police+Station,+Tema-Akosombo+Highway,+Afienya-Mataheko,+Ghana'
@@ -65,7 +65,11 @@ const gyIntents=[
   {keys:['thank','thx','appreciate','cheers','much obliged'],
    reply:()=>({text:"You're welcome! Anything else I can help with?"})},
 
-  {rx:/\b(bye|goodbye|good bye|see ya|see you later|farewell|catch you later)\b|^take care/,
+   {keys:['alright','great','next time', 'byee'],
+   reply:()=>({text:"See you later!"})},
+
+
+  {rx:/\b(bye|goodbye|good bye|see ya|see you later|farewell|catch you later|that is all| thank you)\b|^take care/,
    reply:()=>({text:'Thanks for stopping by. Take care, and we hope to see you at Graceyard Hospital soon!'})}
 ];
 
