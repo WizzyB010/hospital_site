@@ -1,9 +1,9 @@
 /* ── CHAT WIDGET ─────────────────────────────────────────── */
 /* Placeholder contact details — replace with the real ones in one place. */
 const GY_CHAT={
-  phone:'+233200000000',        phoneDisplay:'053-089-2489',
-  emergencyPhone:'+233240000000', emergencyDisplay:'024-000-0000',
-  whatsapp:'233200000000',       // digits only, no "+"
+  phone:'+233530892489',        phoneDisplay:'053-089-2489',
+  emergencyPhone:'+233530892489', emergencyDisplay:'053-089-2489',
+  whatsapp:'233542119958',       // digits only, no "+"
   mapsUrl:'https://maps.google.com/?q=EMEFS+Estate+Police+Station,+Tema-Akosombo+Highway,+Afienya-Mataheko,+Ghana'
 };
 const gyWrap=document.getElementById('gy-chat');
@@ -24,7 +24,7 @@ const gyActBook={label:'Open booking form',kind:'booking'};
 const gyIntents=[
   {keys:['emergency','urgent','ambulance','accident','critical','severe','bleeding','collapsed','unconscious'],
    emergency:true,
-   reply:()=>({text:'If this is a medical emergency, call our after-hours line now — it is answered after 8 PM daily. During the day, come straight to the hospital.',
+   reply:()=>({text:'If this is a medical emergency, call our 24/7 line now or come straight to the hospital — we are open every day, round the clock.',
      actions:[{label:'Call '+GY_CHAT.emergencyDisplay,kind:'link',href:'tel:'+GY_CHAT.emergencyPhone}]})},
 
   {rx:/\bhow (are|r) (you|u|things|you doing|you today)\b|how's it going|hows it going|how do you do/,
@@ -42,7 +42,7 @@ const gyIntents=[
    }},
 
   {keys:['hour','hours','open','opening','close','closing','time','when are you','what time','today','weekend','sunday','saturday'],
-   reply:()=>({text:'Opening hours:\n• Monday – Saturday: 8:00 AM – 8:00 PM\n• Sunday: closed — call ahead for urgent needs\n• After-hours line: available after 8 PM daily'})},
+   reply:()=>({text:'We are open 24 hours a day, 7 days a week — Monday through Sunday, including emergencies.'})},
 
   {keys:['where','location','located','address','directions','direction','map','find you','how do i get','get there','area'],
    reply:()=>({text:'Graceyard Hospital is off the Tema-Akosombo Highway, at EMEFS Estate Police Station, Afienya-Mataheko, Greater Accra.',

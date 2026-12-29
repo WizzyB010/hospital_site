@@ -700,12 +700,20 @@ const BOOKING_API = 'https://script.google.com/macros/s/AKfycbz1glmCIz6jVbkPcHW5
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  const consentEl = document.getElementById('f-consent');
+  const consentOk = consentEl ? consentEl.checked : true;
+  if (consentEl) {
+    consentEl.classList.toggle('err', !consentOk);
+    const errConsent = document.getElementById('err-consent');
+    if (errConsent) errConsent.classList.toggle('show', !consentOk);
+  }
   const v = [
     checkField('f-fname', 'err-fname', (s) => s.trim().length > 0),
     checkField('f-lname', 'err-lname', (s) => s.trim().length > 0),
     checkField('f-phone', 'err-phone', (s) => /^[\d\s\+\-\(\)]{7,}$/.test(s.trim())),
     checkField('f-service', 'err-service', (s) => s !== ''),
     checkField('f-date', 'err-date', (s) => s !== ''),
+    consentOk,
   ];
   if (!v.every(Boolean)) return;
 
@@ -750,10 +758,10 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
-['f-fname', 'f-lname', 'f-phone', 'f-service', 'f-date'].forEach((id) => {
+['f-fname', 'f-lname', 'f-phone', 'f-service', 'f-date', 'f-consent'].forEach((id) => {
   const el = document.getElementById(id);
   if (!el) return;
-  const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+  const ev = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
   el.addEventListener(ev, () => {
     el.classList.remove('err');
     const errEl = document.getElementById('err-' + id.replace('f-', ''));
